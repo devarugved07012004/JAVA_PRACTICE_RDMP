@@ -226,33 +226,33 @@ Collections also introduce **generics**, which make APIs type-safe and are requi
     3. Top-K: given numbers, keep a min-heap of size K; print top K.
     4. **Done when:** Poll order matches priorities; top-K matches hand calculation.
 
-- [ ] **Day 18 — HashMap internals sketch**
-  - [ ] **Learn:** `HashMap` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/HashMap.html) (read class-level docs) · [HashMap (Oracle tutorial implementations)](https://docs.oracle.com/javase/tutorial/collections/implementations/map.html)
-  - [ ] **Practice:** Buckets / hash / collisions note
+- [x] **Day 18 — HashMap internals sketch**
+  - [x] **Learn:** `HashMap` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/HashMap.html) (read class-level docs) · [HashMap (Oracle tutorial implementations)](https://docs.oracle.com/javase/tutorial/collections/implementations/map.html)
+  - [x] **Practice:** Buckets / hash / collisions note
     1. Draw array of buckets; show key → hash → index.
     2. Draw two keys colliding in one bucket (chain/tree idea — high level).
     3. Write 5–8 sentences explaining put/get in your own words.
     4. **Done when:** Diagram + paragraph exist (no need for real JDK source diving).
 
-- [ ] **Day 19 — ArrayList capacity growth**
-  - [ ] **Learn:** `ArrayList` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/ArrayList.html) · [List Implementations](https://docs.oracle.com/javase/tutorial/collections/implementations/list.html)
-  - [ ] **Practice:** Capacity vs size notes
+- [x] **Day 19 — ArrayList capacity growth**
+  - [x] **Learn:** `ArrayList` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/ArrayList.html) · [List Implementations](https://docs.oracle.com/javase/tutorial/collections/implementations/list.html)
+  - [x] **Practice:** Capacity vs size notes
     1. Draw: empty list → add until grow → new larger array copy.
     2. Call `ensureCapacity(100)` then add 50 elements; note why pre-sizing helps.
     3. Write: size = elements; capacity = backing array length (not publicly readable — conceptual).
     4. **Done when:** Notes distinguish size vs capacity and mention growth copy cost.
 
-- [ ] **Day 20 — Unmodifiable collections**
-  - [ ] **Learn:** `Collections` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collections.html) · [`List.copyOf`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html#copyOf(java.util.Collection))
-  - [ ] **Practice:** Unmodifiable views and copyOf
+- [x] **Day 20 — Unmodifiable collections**
+  - [x] **Learn:** `Collections` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collections.html) · [`List.copyOf`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html#copyOf(java.util.Collection))
+  - [x] **Practice:** Unmodifiable views and copyOf
     1. Create mutable list; wrap with `Collections.unmodifiableList`; try `add` — catch `UnsupportedOperationException`.
     2. Mutate the **original** list; observe the view changes (aliasing).
     3. Fix with `List.copyOf(original)` and show original mutation no longer affects the copy.
     4. **Done when:** Both failure and fixed copy behaviors are demonstrated.
 
-- [ ] **Day 21 — Wildcard generics lab**
-  - [ ] **Learn:** [Wildcards](https://docs.oracle.com/javase/tutorial/java/generics/wildcards.html) · [Upper Bounded Wildcards](https://docs.oracle.com/javase/tutorial/java/generics/upperBounded.html) · [Guidelines for Wildcard Use (PECS)](https://docs.oracle.com/javase/tutorial/java/generics/wildcardGuidelines.html)
-  - [ ] **Practice:** Sum `List<? extends Number>`
+- [x] **Day 21 — Wildcard generics lab**
+  - [x] **Learn:** [Wildcards](https://docs.oracle.com/javase/tutorial/java/generics/wildcards.html) · [Upper Bounded Wildcards](https://docs.oracle.com/javase/tutorial/java/generics/upperBounded.html) · [Guidelines for Wildcard Use (PECS)](https://docs.oracle.com/javase/tutorial/java/generics/wildcardGuidelines.html)
+  - [x] **Practice:** Sum `List<? extends Number>`
     1. Write `static double sum(List<? extends Number> nums)`.
     2. Call with `List<Integer>` and `List<Double>`; print sums.
     3. Try `nums.add(1)` inside sum — confirm it doesn’t compile (PECS).
@@ -261,57 +261,57 @@ Collections also introduce **generics**, which make APIs type-safe and are requi
 
 ### Week 4 — Projects & mastery (Days 22–28)
 
-- [ ] **Day 22 — Mini-project start**
-  - [ ] **Learn:** Skim [Collections Interfaces](https://docs.oracle.com/javase/tutorial/collections/interfaces/index.html)
-  - [ ] **Practice:** Inventory/contact with List + Map index
+- [x] **Day 22 — Mini-project start**
+  - [x] **Learn:** Skim [Collections Interfaces](https://docs.oracle.com/javase/tutorial/collections/interfaces/index.html)
+  - [x] **Practice:** Inventory/contact with List + Map index
     1. Choose Contact Book or Inventory; create package + `Main` menu.
     2. Store entities in `List<T>`; also keep `Map<String, T>` by id for O(1) lookup.
     3. Implement add + list + find-by-id.
     4. **Done when:** Add three items; list all; find one by id.
 
-- [ ] **Day 23 — Sets & search**
-  - [ ] **Learn:** [Set Interface](https://docs.oracle.com/javase/tutorial/collections/interfaces/set.html)
-  - [ ] **Practice:** Tags/categories with Set
+- [x] **Day 23 — Sets & search**
+  - [x] **Learn:** [Set Interface](https://docs.oracle.com/javase/tutorial/collections/interfaces/set.html)
+  - [x] **Practice:** Tags/categories with Set
     1. Add `Set<String> tags` (or categories) on each entity.
     2. Menu: add tag; search “has tag X” by scanning list.
     3. Print matching entities.
     4. **Done when:** Tag search returns only tagged items.
 
-- [ ] **Day 24 — Priority feature**
-  - [ ] **Learn:** `PriorityQueue` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/PriorityQueue.html)
-  - [ ] **Practice:** Urgent tasks via PriorityQueue
+- [x] **Day 24 — Priority feature**
+  - [x] **Learn:** `PriorityQueue` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/PriorityQueue.html)
+  - [x] **Practice:** Urgent tasks via PriorityQueue
     1. Model `Task` with priority; hold pending work in `PriorityQueue`.
     2. Menu: add task; “next urgent” polls highest priority.
     3. Seed 4 tasks; poll twice; show remaining.
     4. **Done when:** Poll order matches priorities.
 
-- [ ] **Day 25 — Sorting UI options**
-  - [ ] **Learn:** `Comparator` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Comparator.html) · [Object Ordering](https://docs.oracle.com/javase/tutorial/collections/interfaces/order.html)
-  - [ ] **Practice:** Sort menu options
+- [x] **Day 25 — Sorting UI options**
+  - [x] **Learn:** `Comparator` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Comparator.html) · [Object Ordering](https://docs.oracle.com/javase/tutorial/collections/interfaces/order.html)
+  - [x] **Practice:** Sort menu options
     1. Menu choices: sort by name, by id, by priority/price.
     2. Each choice applies a different `Comparator` and prints the list.
     3. Do not mutate stored order permanently unless you intend to (copy then sort is fine).
     4. **Done when:** Three sort options produce three correct orders.
 
-- [ ] **Day 26 — Justify structure choices**
-  - [ ] **Learn:** Recap complexity from §3 cheat-sheet + [Implementations](https://docs.oracle.com/javase/tutorial/collections/implementations/index.html)
-  - [ ] **Practice:** README complexity justifications
+- [x] **Day 26 — Justify structure choices**
+  - [x] **Learn:** Recap complexity from §3 cheat-sheet + [Implementations](https://docs.oracle.com/javase/tutorial/collections/implementations/index.html)
+  - [x] **Practice:** README complexity justifications
     1. Open/create project `README.md`.
     2. For each structure used (`List`, `Map`, `Set`, `PriorityQueue`), write: why + big-O for main ops.
     3. Note one alternative you rejected and why.
     4. **Done when:** README section lists every collection choice with a reason.
 
-- [ ] **Day 27 — Defensive returns**
-  - [ ] **Learn:** [`Collections.unmodifiableList`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collections.html#unmodifiableList(java.util.List)) · [`List.copyOf`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html#copyOf(java.util.Collection))
-  - [ ] **Practice:** Service returns copies/unmodifiable
+- [x] **Day 27 — Defensive returns**
+  - [x] **Learn:** [`Collections.unmodifiableList`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collections.html#unmodifiableList(java.util.List)) · [`List.copyOf`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html#copyOf(java.util.Collection))
+  - [x] **Practice:** Service returns copies/unmodifiable
     1. Change service `listAll()` to return `List.copyOf(internal)` or unmodifiable view.
     2. From menu code, try mutating the returned list — expect failure or no effect on store.
     3. Confirm internal store still mutable only via service methods.
     4. **Done when:** Caller cannot corrupt internal list via returned reference.
 
-- [ ] **Day 28 — Mastery gate**
-  - [ ] **Learn:** Recap [Collections trail](https://docs.oracle.com/javase/tutorial/collections/index.html)
-  - [ ] **Practice:** Checklist + timed drills
+- [x] **Day 28 — Mastery gate**
+  - [x] **Learn:** Recap [Collections trail](https://docs.oracle.com/javase/tutorial/collections/index.html)
+  - [x] **Practice:** Checklist + timed drills
     1. Tick §12 checklist only for what you can demo.
     2. Timed: pick 10 problems from §5; solve as many as you can in 40 minutes.
     3. Note weak spots (Set vs Map, Iterator, PriorityQueue, etc.).
@@ -443,16 +443,16 @@ Collections also introduce **generics**, which make APIs type-safe and are requi
 
 ## 12. Mastery checklist
 
-- [ ] Navigates the Collections hierarchy without confusion
-- [ ] Uses `ArrayList` confidently for common List needs
-- [ ] Knows when `LinkedList`/`ArrayDeque` is appropriate
-- [ ] Uses `HashSet`/`TreeSet` and explains uniqueness + ordering
-- [ ] Uses `HashMap`/`TreeMap`/`LinkedHashMap` appropriately
-- [ ] Implements `Comparable` and `Comparator` correctly
-- [ ] Iterates safely; removes elements without CME surprises
-- [ ] States typical Big-O for get/add/contains on major structures
-- [ ] Explains HashMap hashing at a conceptual level
-- [ ] Uses generics (no raw types) including basic wildcards
-- [ ] Chooses structures based on access patterns, not habit alone
+- [x] Navigates the Collections hierarchy without confusion
+- [x] Uses `ArrayList` confidently for common List needs
+- [x] Knows when `LinkedList`/`ArrayDeque` is appropriate
+- [x] Uses `HashSet`/`TreeSet` and explains uniqueness + ordering
+- [x] Uses `HashMap`/`TreeMap`/`LinkedHashMap` appropriately
+- [x] Implements `Comparable` and `Comparator` correctly
+- [x] Iterates safely; removes elements without CME surprises
+- [x] States typical Big-O for get/add/contains on major structures
+- [x] Explains HashMap hashing at a conceptual level
+- [x] Uses generics (no raw types) including basic wildcards
+- [x] Chooses structures based on access patterns, not habit alone
 - [ ] Completed at least one collections mini-project
 - [ ] Ready to start [04-exception-handling.md](04-exception-handling.md)
