@@ -11,16 +11,16 @@ Track SKU → quantity with `HashMap`, categories → set of SKUs, low-stock sug
 
 ## Prerequisites
 
-- [ ] Maps, Sets, Queues / PriorityQueue from Collections Weeks 2–3
-- [ ] Contact Book helpful for multi-structure habits
+- [x] Maps, Sets, Queues / PriorityQueue from Collections Weeks 2–3
+- [x] Contact Book helpful for multi-structure habits
 
 ## Learn (open before coding)
 
 - [Map Interface](https://docs.oracle.com/javase/tutorial/collections/interfaces/map.html)
 - [Set Interface](https://docs.oracle.com/javase/tutorial/collections/interfaces/set.html)
 - [Queue Interface](https://docs.oracle.com/javase/tutorial/collections/interfaces/queue.html)
-- [`PriorityQueue` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/PriorityQueue.html)
-- [`TreeMap` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/TreeMap.html)
+- `PriorityQueue` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/PriorityQueue.html)
+- `TreeMap` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/TreeMap.html)
 - [Object Ordering](https://docs.oracle.com/javase/tutorial/collections/interfaces/order.html)
 
 ## Project layout
@@ -40,72 +40,80 @@ warehouse-inventory/
 
 ### Step 1 — Stock map
 
-- [ ] `Map<String, Integer> stockBySku` (`HashMap`)
-- [ ] `receive(sku, qty)`, `issue(sku, qty)` with validation (qty > 0; issue ≤ on-hand)
-- [ ] `getQty(sku)` default 0 if missing
-- [ ] Compile/run stub
+- [x] `Map<String, Integer> stockBySku` (`HashMap`)
+- [x] `receive(sku, qty)`, `issue(sku, qty)` with validation (qty > 0; issue ≤ on-hand)
+- [x] `getQty(sku)` default 0 if missing
+- [x] Compile/run stub
   ```bash
   javac -d out src/com/learn/warehouse/**/*.java
   java -cp out com.learn.warehouse.app.Main
   ```
+
 - **Done when:** Receive 10, issue 3 → qty 7; oversell rejected.
 
 ### Step 2 — SKU metadata
 
-- [ ] `SkuItem` or parallel maps: name, category, reorderLevel
-- [ ] `registerSku(sku, name, category, reorderLevel)`
-- [ ] Reject blank sku; reject duplicate register unless intentional upsert (document)
+- [x] `SkuItem` or parallel maps: name, category, reorderLevel
+- [x] `registerSku(sku, name, category, reorderLevel)`
+- [x] Reject blank sku; reject duplicate register unless intentional upsert (document)
+
 - **Done when:** Register 3 SKUs; list metadata + qty.
 
 ### Step 3 — Category → SKUs
 
-- [ ] `Map<String, Set<String>> skusByCategory`
-- [ ] On register, add sku to category set (`HashSet`)
-- [ ] `listSkusInCategory(category)`
+- [x] `Map<String, Set<String>> skusByCategory`
+- [x] On register, add sku to category set (`HashSet`)
+- [x] `listSkusInCategory(category)`
+
 - **Done when:** Category `hardware` lists only its SKUs.
 
 ### Step 4 — Low-stock priority queue
 
-- [ ] Define “low stock” as `qty <= reorderLevel`
-- [ ] Build `PriorityQueue` of SKUs (or items) ordered by qty ascending (most urgent first)—custom `Comparator`
-- [ ] Menu: “Restock suggestions” rebuilds queue from current stock and prints top N
+- [x] Define “low stock” as `qty <= reorderLevel`
+- [x] Build `PriorityQueue` of SKUs (or items) ordered by qty ascending (most urgent first)—custom `Comparator`
+- [x] Menu: “Restock suggestions” rebuilds queue from current stock and prints top N
+
 - **Done when:** Lowest qty low-stock SKU prints first.
 
 ### Step 5 — Sorted inventory report
 
-- [ ] Export report sorted by SKU: use `TreeMap` copy of stock **or** sort entry list
-- [ ] Print sku, name, qty, category
-- [ ] Optional: write to console section titled REPORT
+- [x] Export report sorted by SKU: use `TreeMap` copy of stock **or** sort entry list
+- [x] Print sku, name, qty, category
+- [x] Optional: write to console section titled REPORT
+
 - **Done when:** Report order is sorted by SKU code.
 
 ### Step 6 — Adjust & category report
 
-- [ ] Menu: receive / issue / register / list category / low-stock / full report / quit
-- [ ] Category summary: for each category, count SKUs and total units (nested loops or maps)
+- [x] Menu: receive / issue / register / list category / low-stock / full report / quit
+- [x] Category summary: for each category, count SKUs and total units (nested loops or maps)
+
 - **Done when:** After stock moves, reports reflect new quantities.
 
 ### Step 7 — Edge cases
 
-- [ ] Unknown SKU on issue → clear error
-- [ ] Empty warehouse report
-- [ ] Category with empty set after bad data—don’t NPE
-- [ ] Comparator consistency (no qty mutation while iterating queue carelessly—rebuild each time is fine)
+- [x] Unknown SKU on issue → clear error
+- [x] Empty warehouse report
+- [x] Category with empty set after bad data—don’t NPE
+- [x] Comparator consistency (no qty mutation while iterating queue carelessly—rebuild each time is fine)
+
 - **Done when:** No crashes on empty/missing data.
 
 ### Step 8 — README: justify structures
 
-- [ ] Document: HashMap for qty, HashSet for category members, PriorityQueue for urgency, TreeMap/sort for report
-- [ ] Seed 6–8 SKUs across 3 categories with mixed stock levels
-- [ ] Compile/run + demo script
+- [x] Document: HashMap for qty, HashSet for category members, PriorityQueue for urgency, TreeMap/sort for report
+- [x] Seed 6–8 SKUs across 3 categories with mixed stock levels
+- [x] Compile/run + demo script
+
 - **Done when:** Another reader understands *why* each collection was chosen.
 
 ## Definition of Done
 
-- [ ] SKU→qty HashMap works with receive/issue
-- [ ] Category→Set<SKU> index works
-- [ ] Low-stock PriorityQueue suggestions work
-- [ ] Sorted report works
-- [ ] Structure justifications in README
+- [x] SKU→qty HashMap works with receive/issue
+- [x] Category→Set index works
+- [x] Low-stock PriorityQueue suggestions work
+- [x] Sorted report works
+- [x] Structure justifications in README
 
 ## Demo script
 

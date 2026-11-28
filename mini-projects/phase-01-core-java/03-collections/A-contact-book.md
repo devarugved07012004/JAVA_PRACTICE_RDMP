@@ -11,17 +11,18 @@ Store contacts in a `List`, index by phone/email with `Map` for O(1) lookup, tag
 
 ## Prerequisites
 
-- [ ] OOP packages + encapsulation
-- [ ] `List`, `Map`, `Set`, generics basics from Collections Weeks 1–2
+- [x] OOP packages + encapsulation
+
+- [x] `List`, `Map`, `Set`, generics basics from Collections Weeks 1–2
 
 ## Learn (open before coding)
 
 - [List Interface](https://docs.oracle.com/javase/tutorial/collections/interfaces/list.html)
 - [Map Interface](https://docs.oracle.com/javase/tutorial/collections/interfaces/map.html)
 - [Set Interface](https://docs.oracle.com/javase/tutorial/collections/interfaces/set.html)
-- [`ArrayList` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/ArrayList.html)
-- [`HashMap` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/HashMap.html)
-- [`HashSet` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/HashSet.html)
+- `ArrayList` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/ArrayList.html)
+- `HashMap` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/HashMap.html)
+- `HashSet` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/HashSet.html)
 
 ## Project layout
 
@@ -47,6 +48,7 @@ contact-book/
   javac -d out src/com/learn/contacts/model/*.java src/com/learn/contacts/app/Main.java
   java -cp out com.learn.contacts.app.Main
   ```
+
 - **Done when:** Contact with tags constructs; blank name rejected.
 
 ### Step 2 — Primary list store
@@ -54,6 +56,7 @@ contact-book/
 - [ ] `ContactBook` holds `List<Contact> contacts`
 - [ ] `add(Contact)`, `listAll()`, `size()`
 - [ ] Reject duplicate id
+
 - **Done when:** Add 2 contacts; list prints both.
 
 ### Step 3 — Phone & email indexes
@@ -62,6 +65,7 @@ contact-book/
 - [ ] On add: put into both maps; on conflict (phone taken) reject
 - [ ] `findByPhone`, `findByEmail` → Contact or null/`Optional` if you know it
 - [ ] Do **not** scan the list for these lookups
+
 - **Done when:** Lookup by phone is O(1) and finds the contact after add.
 
 ### Step 4 — Tags with `Set`
@@ -69,12 +73,14 @@ contact-book/
 - [ ] `addTag(contactId, tag)`, `removeTag(...)`
 - [ ] `findByTag(tag)` → list scan or secondary `Map<String, Set<id>>` (stretch)
 - [ ] Normalize tags (lowercase/trim)
+
 - **Done when:** Tag `work` on two contacts; query returns both.
 
 ### Step 5 — Name prefix search
 
 - [ ] `searchByNamePrefix(String prefix)` scans list; case-insensitive `startsWith`
 - [ ] Menu option Search by name
+
 - **Done when:** Prefix `Al` finds `Alice` and `Albert`, not `Bob`.
 
 ### Step 6 — Update & delete with index maintenance
@@ -82,12 +88,14 @@ contact-book/
 - [ ] Update phone/email: remove old map keys, put new
 - [ ] Delete: remove from list and both maps
 - [ ] Verify indexes never point at deleted contacts
+
 - **Done when:** After phone change, old phone lookup fails; new succeeds.
 
 ### Step 7 — Console menu
 
 - [ ] Add / List / Find phone / Find email / Search name / Tag ops / Quit
 - [ ] Thin UI; all collection logic in `ContactBook`
+
 - **Done when:** Full session works without crashing on missing keys.
 
 ### Step 8 — Seed + README
@@ -95,6 +103,7 @@ contact-book/
 - [ ] Seed ≥5 contacts with overlapping tags
 - [ ] README: why List + Maps + Set; compile/run; demo
 - [ ] Note Big-O: list search vs map lookup
+
 - **Done when:** Demo runs from seed in under 2 minutes.
 
 ## Definition of Done

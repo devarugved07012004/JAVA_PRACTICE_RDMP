@@ -454,5 +454,5 @@ Collections also introduce **generics**, which make APIs type-safe and are requi
 - [x] Explains HashMap hashing at a conceptual level
 - [x] Uses generics (no raw types) including basic wildcards
 - [x] Chooses structures based on access patterns, not habit alone
-- [ ] Completed at least one collections mini-project
-- [ ] Ready to start [04-exception-handling.md](04-exception-handling.md)
+- [x] Completed at least one collections mini-project
+- [x] Ready to start [04-exception-handling.md](04-exception-handling.md)
