@@ -40,10 +40,10 @@ contact-book/
 
 ### Step 1 — `Contact` model
 
-- [ ] Fields: id, name, phone, email, `Set<String> tags`
-- [ ] Validate non-blank name; phone/email format lightly (non-blank, maybe contains `@` for email)
-- [ ] `equals`/`hashCode` by id (or phone)—document choice
-- [ ] Compile model + stub main
+- [x] Fields: id, name, phone, email, `Set<String> tags`
+- [x] Validate non-blank name; phone/email format lightly (non-blank, maybe contains `@` for email)
+- [x] `equals`/`hashCode` by id (or phone)—document choice
+- [x] Compile model + stub main
   ```bash
   javac -d out src/com/learn/contacts/model/*.java src/com/learn/contacts/app/Main.java
   java -cp out com.learn.contacts.app.Main
@@ -53,66 +53,66 @@ contact-book/
 
 ### Step 2 — Primary list store
 
-- [ ] `ContactBook` holds `List<Contact> contacts`
-- [ ] `add(Contact)`, `listAll()`, `size()`
-- [ ] Reject duplicate id
+- [x] `ContactBook` holds `List<Contact> contacts`
+- [x] `add(Contact)`, `listAll()`, `size()`
+- [x] Reject duplicate id
 
 - **Done when:** Add 2 contacts; list prints both.
 
 ### Step 3 — Phone & email indexes
 
-- [ ] `Map<String, Contact> byPhone`, `Map<String, Contact> byEmail`
-- [ ] On add: put into both maps; on conflict (phone taken) reject
-- [ ] `findByPhone`, `findByEmail` → Contact or null/`Optional` if you know it
-- [ ] Do **not** scan the list for these lookups
+- [x] `Map<String, Contact> byPhone`, `Map<String, Contact> byEmail`
+- [x] On add: put into both maps; on conflict (phone taken) reject
+- [x] `findByPhone`, `findByEmail` → Contact or null/`Optional` if you know it
+- [x] Do **not** scan the list for these lookups
 
 - **Done when:** Lookup by phone is O(1) and finds the contact after add.
 
 ### Step 4 — Tags with `Set`
 
-- [ ] `addTag(contactId, tag)`, `removeTag(...)`
-- [ ] `findByTag(tag)` → list scan or secondary `Map<String, Set<id>>` (stretch)
-- [ ] Normalize tags (lowercase/trim)
+- [x] `addTag(contactId, tag)`, `removeTag(...)`
+- [x] `findByTag(tag)` → list scan or secondary `Map<String, Set<id>>` (stretch)
+- [x] Normalize tags (lowercase/trim)
 
 - **Done when:** Tag `work` on two contacts; query returns both.
 
 ### Step 5 — Name prefix search
 
-- [ ] `searchByNamePrefix(String prefix)` scans list; case-insensitive `startsWith`
-- [ ] Menu option Search by name
+- [x] `searchByNamePrefix(String prefix)` scans list; case-insensitive `startsWith`
+- [x] Menu option Search by name
 
 - **Done when:** Prefix `Al` finds `Alice` and `Albert`, not `Bob`.
 
 ### Step 6 — Update & delete with index maintenance
 
-- [ ] Update phone/email: remove old map keys, put new
-- [ ] Delete: remove from list and both maps
-- [ ] Verify indexes never point at deleted contacts
+- [x] Update phone/email: remove old map keys, put new
+- [x] Delete: remove from list and both maps
+- [x] Verify indexes never point at deleted contacts
 
 - **Done when:** After phone change, old phone lookup fails; new succeeds.
 
 ### Step 7 — Console menu
 
-- [ ] Add / List / Find phone / Find email / Search name / Tag ops / Quit
-- [ ] Thin UI; all collection logic in `ContactBook`
+- [x] Add / List / Find phone / Find email / Search name / Tag ops / Quit
+- [x] Thin UI; all collection logic in `ContactBook`
 
 - **Done when:** Full session works without crashing on missing keys.
 
 ### Step 8 — Seed + README
 
-- [ ] Seed ≥5 contacts with overlapping tags
-- [ ] README: why List + Maps + Set; compile/run; demo
-- [ ] Note Big-O: list search vs map lookup
+- [x] Seed ≥5 contacts with overlapping tags
+- [x] README: why List + Maps + Set; compile/run; demo
+- [x] Note Big-O: list search vs map lookup
 
 - **Done when:** Demo runs from seed in under 2 minutes.
 
 ## Definition of Done
 
-- [ ] List is source of truth for iteration
-- [ ] Phone/email Maps kept in sync
-- [ ] Tags use `Set`
-- [ ] Prefix search works
-- [ ] README explains structure choices
+- [x] List is source of truth for iteration
+- [x] Phone/email Maps kept in sync
+- [x] Tags use `Set`
+- [x] Prefix search works
+- [x] README explains structure choices
 
 ## Demo script
 

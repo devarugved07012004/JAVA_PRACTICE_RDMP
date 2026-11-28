@@ -13,8 +13,6 @@ Mastering OOP here means Phase 1’s library project and every later Spring/JPA 
 
 ---
 
-
-
 ## 2. Prerequisites
 
 - Completed [01-java-fundamentals.md](01-java-fundamentals.md) mastery checklist (≥90%)
@@ -23,14 +21,9 @@ Mastering OOP here means Phase 1’s library project and every later Spring/JPA 
 
 ---
 
-
-
 ## 3. Concepts to learn (beginner → intermediate → advanced)
 
-
-
 ### Beginner
-
 
 | Concept                                | What to internalize                               |
 | -------------------------------------- | ------------------------------------------------- |
@@ -42,11 +35,7 @@ Mastering OOP here means Phase 1’s library project and every later Spring/JPA 
 | Getters/setters                        | When useful; avoid mindless boilerplate           |
 | `toString`, `equals`, `hashCode` intro | Identity vs equality (deepen later)               |
 
-
-
-
 ### Intermediate
-
 
 | Concept                                 | What to internalize                                       |
 | --------------------------------------- | --------------------------------------------------------- |
@@ -58,11 +47,7 @@ Mastering OOP here means Phase 1’s library project and every later Spring/JPA 
 | Composition over inheritance            | Prefer “has-a” when inheritance is forced                 |
 | Association / aggregation / composition | Relationship vocabulary with code examples                |
 
-
-
-
 ### Advanced
-
 
 | Concept                                | What to internalize                                      |
 | -------------------------------------- | -------------------------------------------------------- |
@@ -74,10 +59,7 @@ Mastering OOP here means Phase 1’s library project and every later Spring/JPA 
 | SOLID at a practical level             | Especially S, O, D as daily habits (not buzzword drills) |
 | Modeling domains                       | Entities, value-like objects, service classes            |
 
-
 ---
-
-
 
 ## 4. Daily learning tasks (numbered day blocks)
 
@@ -150,8 +132,6 @@ Mastering OOP here means Phase 1’s library project and every later Spring/JPA 
     4. In `main`, run happy path + 2 failure paths (catch and print messages).
     5. **Done when:** Invalid ops leave balance unchanged and print clear errors.
 
-
-
 ### Week 2 — Inheritance & polymorphism (Days 8–14)
 
 - [x] **Day 8 — Inheritance hierarchy**
@@ -216,8 +196,6 @@ Mastering OOP here means Phase 1’s library project and every later Spring/JPA 
     4. Keep compiling code either way.
     5. **Done when:** Journal note exists justifying the choice with a concrete example.
 
-
-
 ### Week 3 — Interfaces & relationships (Days 15–21)
 
 - [x] **Day 15 — Interfaces as contracts**
@@ -279,8 +257,6 @@ Mastering OOP here means Phase 1’s library project and every later Spring/JPA 
     4. Write 5 bullets: what each package owns.
     5. **Done when:** Sketch + package bullets exist before writing Week 4 code.
 
-
-
 ### Week 4 — OOP project & polish (Days 22–28)
 
 - [x] **Day 22 — Project packages**
@@ -334,9 +310,9 @@ Mastering OOP here means Phase 1’s library project and every later Spring/JPA 
     3. Re-run full menu walkthrough.
     4. **Done when:** Bad input doesn’t crash; names match responsibilities.
 
-- [ ] **Day 28 — Mastery gate**
-  - [ ] **Learn:** Recap [OOP Concepts](https://docs.oracle.com/javase/tutorial/java/concepts/index.html) · [Interfaces & Inheritance](https://docs.oracle.com/javase/tutorial/java/IandI/index.html)
-  - [ ] **Practice:** Checklist + design decisions note
+- [x] **Day 28 — Mastery gate**
+  - [x] **Learn:** Recap [OOP Concepts](https://docs.oracle.com/javase/tutorial/java/concepts/index.html) · [Interfaces & Inheritance](https://docs.oracle.com/javase/tutorial/java/IandI/index.html)
+  - [x] **Practice:** Checklist + design decisions note
     1. Open §12 Mastery checklist; tick only what you can demo.
     2. Write a one-page journal note: inheritance used where, composition where, key interfaces.
     3. List 3 design decisions and one thing you’d change next.
@@ -344,8 +320,6 @@ Mastering OOP here means Phase 1’s library project and every later Spring/JPA 
     5. **Done when:** Checklist reviewed honestly and design note exists.
 
 ---
-
-
 
 ## 5. Hands-on exercises
 
@@ -362,11 +336,7 @@ Mastering OOP here means Phase 1’s library project and every later Spring/JPA 
 
 ---
 
-
-
 ## 6. Mini-projects
-
-
 
 ### Primary: Mini Library Domain (OOP)
 
@@ -384,8 +354,6 @@ Console app (in-memory) with packages:
 - No database yet.
 - **Full steps:** [A — Mini Library Domain](../mini-projects/phase-01-core-java/02-oops/A-mini-library-domain.md)
 
-
-
 ### Alternative: Mini Shop
 
 - `Product`, `Customer`, `Order`, `OrderService`
@@ -393,8 +361,6 @@ Console app (in-memory) with packages:
 - **Full steps:** [B — Mini Shop](../mini-projects/phase-01-core-java/02-oops/B-mini-shop.md)
 
 ---
-
-
 
 ## 7. Industry use cases
 
@@ -406,10 +372,7 @@ Console app (in-memory) with packages:
 
 ---
 
-
-
 ## 8. Common mistakes
-
 
 | Mistake                                      | Fix                                                                     |
 | -------------------------------------------- | ----------------------------------------------------------------------- |
@@ -424,15 +387,11 @@ Console app (in-memory) with packages:
 | Ignoring `super()` constructor rules         | Understand constructor chaining                                         |
 | Mutable shared objects leaking out           | Return copies or unmodifiable views later (collections topic)           |
 
-
 ---
-
-
 
 ## 9. Best free resources
 
 > **Primary use:** Learn links are already on each day in **§4**. Use this table only as a backup index.
-
 
 | Resource                                                                                                                    | Use for                                          |
 | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
@@ -442,10 +401,7 @@ Console app (in-memory) with packages:
 | [dev.java — OOP](https://dev.java/learn/)                                                                                   | Modern explanations                              |
 | [Effective Java (book, not free fully)](https://www.oracle.com/java/technologies/java-books.html)                           | Optional later depth—prefer free tutorials first |
 
-
 ---
-
-
 
 ## 10. Documentation links (real URLs)
 
@@ -465,10 +421,7 @@ Console app (in-memory) with packages:
 
 ---
 
-
-
 ## 11. Practice roadmap
-
 
 | Stage               | Goal                         | Exit criteria                        |
 | ------------------- | ---------------------------- | ------------------------------------ |
@@ -480,10 +433,7 @@ Console app (in-memory) with packages:
 | 6. Project          | Layered packages             | Mini Library/Shop complete           |
 | 7. Gate             | Ready for Collections        | Checklist ≥90%                       |
 
-
 ---
-
-
 
 ## 12. Mastery checklist
 

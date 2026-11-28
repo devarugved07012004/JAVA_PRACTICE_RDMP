@@ -11,8 +11,8 @@ Model tasks with priority and status; keep **queues per status column**; provide
 
 ## Prerequisites
 
-- [ ] List / Map / Queue / Comparator comfort
-- [ ] Contact Book or Warehouse recommended
+- [x] List / Map / Queue / Comparator comfort
+- [x] Contact Book or Warehouse recommended
 
 ## Learn (open before coding)
 
@@ -40,10 +40,10 @@ task-board/
 
 ### Step 1 — Task model & enums
 
-- [ ] `Status`: TODO, IN_PROGRESS, DONE (enum or constants)
-- [ ] `Priority`: LOW, MEDIUM, HIGH (ordered)
-- [ ] `Task`: id, title, priority, status, optional due date string/`LocalDate`
-- [ ] Compile stub
+- [x] `Status`: TODO, IN_PROGRESS, DONE (enum or constants)
+- [x] `Priority`: LOW, MEDIUM, HIGH (ordered)
+- [x] `Task`: id, title, priority, status, optional due date string/`LocalDate`
+- [x] Compile stub
   ```bash
   javac -d out src/com/learn/tasks/model/*.java src/com/learn/tasks/app/Main.java
   java -cp out com.learn.tasks.app.Main
@@ -52,60 +52,60 @@ task-board/
 
 ### Step 2 — Master map + column queues
 
-- [ ] `Map<String, Task> byId`
-- [ ] `Map<Status, Queue<Task>> columns` — initialize each status with `ArrayDeque`
-- [ ] On create: put in map + offer to TODO queue
+- [x] `Map<String, Task> byId`
+- [x] `Map<Status, Queue<Task>> columns` — initialize each status with `ArrayDeque`
+- [x] On create: put in map + offer to TODO queue
 - **Done when:** Create 3 tasks; TODO column size 3.
 
 ### Step 3 — Move between columns
 
-- [ ] `move(taskId, newStatus)`: remove from old queue, update status, offer to new queue
-- [ ] Reject unknown id; reject no-op moves quietly or with message
-- [ ] Keep `byId` as source of truth for task fields
+- [x] `move(taskId, newStatus)`: remove from old queue, update status, offer to new queue
+- [x] Reject unknown id; reject no-op moves quietly or with message
+- [x] Keep `byId` as source of truth for task fields
 - **Done when:** Move TODO→IN_PROGRESS→DONE updates columns correctly.
 
 ### Step 4 — Queue operations
 
-- [ ] “Pull next TODO” = `poll` from TODO (FIFO) and move to IN_PROGRESS
-- [ ] List column without destroying queue (iterate or copy)
+- [x] “Pull next TODO” = `poll` from TODO (FIFO) and move to IN_PROGRESS
+- [x] List column without destroying queue (iterate or copy)
 - **Done when:** Pull next changes both TODO and IN_PROGRESS.
 
 ### Step 5 — Comparator “My Day” view
 
-- [ ] Collect open tasks (TODO + IN_PROGRESS)
-- [ ] Sort with `Comparator`: HIGH first, then earlier due date, then title
-- [ ] Print top of sorted list as “My Day”
-- [ ] Do not rely on PriorityQueue alone unless you also document rebuild rules
+- [x] Collect open tasks (TODO + IN_PROGRESS)
+- [x] Sort with `Comparator`: HIGH first, then earlier due date, then title
+- [x] Print top of sorted list as “My Day”
+- [x] Do not rely on PriorityQueue alone unless you also document rebuild rules
 - **Done when:** Higher priority appears above lower on equal due dates.
 
 ### Step 6 — Search & list helpers
 
-- [ ] Search title contains (case-insensitive) across `byId.values()`
-- [ ] Count by status (simple loop or map merge)
-- [ ] Menu: create / move / pull next / my day / search / board view / quit
+- [x] Search title contains (case-insensitive) across `byId.values()`
+- [x] Count by status (simple loop or map merge)
+- [x] Menu: create / move / pull next / my day / search / board view / quit
 - **Done when:** Board view prints three columns with titles only.
 
 ### Step 7 — Edge cases
 
-- [ ] Empty TODO pull → friendly message
-- [ ] Duplicate id rejected
-- [ ] Blank title rejected
-- [ ] Moving DONE back to TODO allowed or blocked—document rule
+- [x] Empty TODO pull → friendly message
+- [x] Duplicate id rejected
+- [x] Blank title rejected
+- [x] Moving DONE back to TODO allowed or blocked—document rule
 - **Done when:** Edge cases don’t throw uncaught exceptions.
 
 ### Step 8 — Seed + README (phase-project bridge)
 
-- [ ] Seed 6 tasks mixed priorities/statuses
-- [ ] README: how queues + map mirror “loans by member” / “books by isbn” thinking
-- [ ] Note 3 ideas you’ll reuse in Library Manager
+- [x] Seed 6 tasks mixed priorities/statuses
+- [x] README: how queues + map mirror “loans by member” / “books by isbn” thinking
+- [x] Note 3 ideas you’ll reuse in Library Manager
 - **Done when:** Notes exist linking this drill to the phase project.
 
 ## Definition of Done
 
-- [ ] Per-status queues + id map maintained
-- [ ] Move / pull-next work
-- [ ] Comparator “My Day” view works
-- [ ] Menu complete; README links learning to phase project
+- [x] Per-status queues + id map maintained
+- [x] Move / pull-next work
+- [x] Comparator “My Day” view works
+- [x] Menu complete; README links learning to phase project
 
 ## Demo script
 

@@ -15,8 +15,6 @@ Build a menu-driven console converter for **temperature**, **length**, and **wei
 - [x] Comfortable with types, operators, `if`/`switch`, loops, methods, `Scanner`, packages
 - [x] Topic days through Week 3 (I/O & packages) largely complete
 
-
-
 ## Learn (open before coding)
 
 - [Operators](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/operators.html)
@@ -25,8 +23,6 @@ Build a menu-driven console converter for **temperature**, **length**, and **wei
 - `Scanner` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Scanner.html)
 - [Creating and Using Packages](https://docs.oracle.com/javase/tutorial/java/package/index.html)
 - `String` [equals](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html#equals(java.lang.Object))
-
-
 
 ## Project layout
 
@@ -42,11 +38,7 @@ unit-converter/
       InputHelper.java
 ```
 
-
-
 ## Build steps
-
-
 
 ### Step 1 — Project skeleton & package
 
@@ -61,8 +53,6 @@ unit-converter/
 
 - **Done when:** Hello/stub message prints without compile errors.
 
-
-
 ### Step 2 — Main menu loop
 
 - [x] Create a `while (true)` (or `running` flag) menu that prints:
@@ -72,8 +62,6 @@ unit-converter/
 - [x] On unknown choice, print a clear message and re-show menu
 
 - **Done when:** You can open the menu, pick invalid option safely, and quit.
-
-
 
 ### Step 3 — Temperature conversions
 
@@ -86,8 +74,6 @@ unit-converter/
 
 - **Done when:** At least C↔F works for known values (0°C → 32°F; 100°C → 212°F).
 
-
-
 ### Step 4 — Length conversions
 
 - [x] Create `LengthConverter` with methods for meters ↔ kilometers, meters ↔ feet, inches ↔ centimeters (pick ≥3 pairs)
@@ -96,16 +82,12 @@ unit-converter/
 
 - **Done when:** 1 meter → ~3.2808 feet (approx) and reverse path is consistent.
 
-
-
 ### Step 5 — Weight conversions
 
 - [x] Create `WeightConverter` with kg ↔ lb, g ↔ kg, and one more (e.g. oz ↔ g)
 - [x] Same pattern: pure methods + thin menu wiring
 
 - **Done when:** 1 kg → ~2.2046 lb; invalid unit choice re-prompts.
-
-
 
 ### Step 6 — Input validation helper
 
@@ -116,8 +98,6 @@ unit-converter/
 
 - **Done when:** Typing `abc` for a number never crashes; app re-prompts.
 
-
-
 ### Step 7 — Keep `main` thin
 
 - [x] Move each family submenu into methods: `runTemperatureMenu`, `runLengthMenu`, `runWeightMenu`
@@ -126,17 +106,13 @@ unit-converter/
 
 - **Done when:** `Main` is mostly orchestration; converters hold formulas.
 
-
-
 ### Step 8 — Polish & README
 
-- [ ] Add a short `README.md` with compile/run commands and sample conversions
-- [ ] Walk a full session: temp → length → weight → quit
-- [ ] Fix naming/style (clear method names; no public fields)
+- [x] Add a short `README.md` with compile/run commands and sample conversions
+- [x] Walk a full session: temp → length → weight → quit
+- [x] Fix naming/style (clear method names; no public fields)
 
 - **Done when:** Fresh clone (you) can compile, run, and convert without reading source.
-
-
 
 ## Definition of Done
 
@@ -146,8 +122,6 @@ unit-converter/
 - [x] Code uses package `converter` (not default package)
 - [x] Compile/run commands documented and verified
 
-
-
 ## Demo script
 
 1. Start app → choose Temperature → C→F → enter `0` → expect `32`.
@@ -156,10 +130,7 @@ unit-converter/
 4. Enter `xyz` when asked for a number → see re-prompt, not a stack trace.
 5. Choose Quit → process exits cleanly.
 
-
-
 ## Common mistakes
-
 
 | Mistake                           | Fix                                          |
 | --------------------------------- | -------------------------------------------- |
@@ -168,9 +139,6 @@ unit-converter/
 | All logic in `main`               | Extract converter + helper classes           |
 | Default package                   | Always `package converter;`                  |
 | Crash on bad `nextDouble`         | Prefer `nextLine` + parse with try/re-prompt |
-
-
-
 
 ## After this
 

@@ -13,8 +13,6 @@ This phase trains a daily coding muscle: small programs, console I/O, and readab
 
 ---
 
-
-
 ## 2. Prerequisites
 
 - Comfortable using a computer (files, folders, terminal/command prompt)
@@ -30,14 +28,9 @@ This phase trains a daily coding muscle: small programs, console I/O, and readab
 
 ---
 
-
-
 ## 3. Concepts to learn (beginner → intermediate → advanced)
 
-
-
 ### Beginner
-
 
 | Concept               | What to internalize                                                             |
 | --------------------- | ------------------------------------------------------------------------------- |
@@ -51,11 +44,7 @@ This phase trains a daily coding muscle: small programs, console I/O, and readab
 | Control statements    | `if` / `else if` / `else`, `switch`                                             |
 | Loops                 | `for`, `while`, `do-while`, `break`, `continue`                                 |
 
-
-
-
 ### Intermediate
-
 
 | Concept                | What to internalize                                            |
 | ---------------------- | -------------------------------------------------------------- |
@@ -68,11 +57,7 @@ This phase trains a daily coding muscle: small programs, console I/O, and readab
 | Access modifiers intro | `public`, package-private (default) on classes/methods         |
 | Coding style           | Naming, indentation, small methods, meaningful names           |
 
-
-
-
 ### Advanced (fundamentals depth)
-
 
 | Concept                                              | What to internalize                                                   |
 | ---------------------------------------------------- | --------------------------------------------------------------------- |
@@ -84,10 +69,7 @@ This phase trains a daily coding muscle: small programs, console I/O, and readab
 | Basic debugging                                      | Compile errors vs runtime errors; reading stack traces (simple cases) |
 | Build from CLI                                       | Multi-file compile, classpath basics for local packages               |
 
-
 ---
-
-
 
 ## 4. Daily learning tasks (numbered day blocks)
 
@@ -156,7 +138,7 @@ This phase trains a daily coding muscle: small programs, console I/O, and readab
     4. Intentionally remove one `break` in classic switch, run once, then put it back — note fall-through.
     5. **Done when:** Both styles (if available) print the correct day for at least three inputs.
 
-- [ ] **Day 7 — Week review & style**
+- [x] **Day 7 — Week review & style**
   - [x] **Learn:** [Google Java Style Guide (skim naming)](https://google.github.io/styleguide/javaguide.html) · [Oracle Code Conventions (skim)](https://www.oracle.com/java/technologies/javase/codeconventions-contents.html)
   - [x] **Practice:** Clean up Day 5–6 code
     1. Open `Decisions` and `DayOfWeek`.
@@ -165,8 +147,6 @@ This phase trains a daily coding muscle: small programs, console I/O, and readab
     4. Make `main` thin: only call helpers and print.
     5. Re-run both programs to confirm behavior unchanged.
     6. **Done when:** Diff shows cleaner names + thinner `main`, same outputs.
-
-
 
 ### Week 2 — Loops, arrays, methods (Days 8–14)
 
@@ -235,8 +215,6 @@ This phase trains a daily coding muscle: small programs, console I/O, and readab
     6. Average of a 2D matrix.
     7. **Done when:** All five methods run with at least one test each.
 
-
-
 ### Week 3 — Strings, I/O, packages (Days 15–21)
 
 - [x] **Day 15 — String methods**
@@ -303,8 +281,6 @@ This phase trains a daily coding muscle: small programs, console I/O, and readab
     4. Remove unused variables; keep comments only for non-obvious “why”.
     5. Re-run; confirm same behavior.
     6. **Done when:** Before/after notes list what you improved.
-
-
 
 ### Week 4 — Consolidation & mini-projects (Days 22–28)
 
@@ -374,13 +350,9 @@ This phase trains a daily coding muscle: small programs, console I/O, and readab
 
 ---
 
-
-
 ## 5. Hands-on exercises
 
 > Extra drills beyond daily §4. Prefer §4 first; use these on Day 5 deepen / catch-up days.
-
-
 
 ### Warm-ups
 
@@ -391,8 +363,6 @@ This phase trains a daily coding muscle: small programs, console I/O, and readab
 - [x] Count digits; reverse an integer (watch overflow) — [Primitive Data Types](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html)
 - [x] Simple / compound interest calculators — [Operators](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op1.html)
 
-
-
 ### Arrays & methods
 
 - [x] Second-largest in an array — [Arrays](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html)
@@ -401,15 +371,11 @@ This phase trains a daily coding muscle: small programs, console I/O, and readab
 - [x] Matrix addition and transpose — [Arrays (2D)](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html)
 - [x] Character frequency in a string — `String` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html)
 
-
-
 ### I/O & structure
 
 - [x] Student marks → average, highest, pass/fail — `[Scanner](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Scanner.html)`
 - [x] Number guessing game (random + hints) — `Math` [/ random](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html)
 - [x] Multi-file `MathUtils` + `Main` in a package — [Packages](https://docs.oracle.com/javase/tutorial/java/package/index.html)
-
-
 
 ### Stretch
 
@@ -418,11 +384,7 @@ This phase trains a daily coding muscle: small programs, console I/O, and readab
 
 ---
 
-
-
 ## 6. Mini-projects
-
-
 
 ### A. Console Unit Converter Suite
 
@@ -432,8 +394,6 @@ This phase trains a daily coding muscle: small programs, console I/O, and readab
 - Package: `converter` + `Main`.
 - **Full steps:** [A — Unit Converter](../mini-projects/phase-01-core-java/01-java-fundamentals/A-console-unit-converter.md)
 
-
-
 ### B. Personal Expense Tracker (in-memory)
 
 - Add expense (category, amount, note).
@@ -442,8 +402,6 @@ This phase trains a daily coding muscle: small programs, console I/O, and readab
 - Focus: clean methods, readable menus, no giant `main`.
 - **Full steps:** [B — Expense Tracker](../mini-projects/phase-01-core-java/01-java-fundamentals/B-expense-tracker.md)
 
-
-
 ### C. (Optional stretch) Text Analyzer
 
 - Read a paragraph (multi-line until sentinel).
@@ -451,8 +409,6 @@ This phase trains a daily coding muscle: small programs, console I/O, and readab
 - **Full steps:** [C — Text Analyzer](../mini-projects/phase-01-core-java/01-java-fundamentals/C-text-analyzer.md)
 
 ---
-
-
 
 ## 7. Industry use cases
 
@@ -464,10 +420,7 @@ This phase trains a daily coding muscle: small programs, console I/O, and readab
 
 ---
 
-
-
 ## 8. Common mistakes
-
 
 | Mistake                                 | Fix                                                                 |
 | --------------------------------------- | ------------------------------------------------------------------- |
@@ -482,15 +435,11 @@ This phase trains a daily coding muscle: small programs, console I/O, and readab
 | Not verifying PATH after install        | `where java` / `which java`; restart terminal                       |
 | Copy-paste without understanding        | Rewrite from memory the next day                                    |
 
-
 ---
-
-
 
 ## 9. Best free resources
 
 > **Primary use:** Learn links are already on each day in **§4**. Use this table only as a backup index.
-
 
 | Resource                                                                                                               | Use for                  |
 | ---------------------------------------------------------------------------------------------------------------------- | ------------------------ |
@@ -501,10 +450,7 @@ This phase trains a daily coding muscle: small programs, console I/O, and readab
 | [dev.java — Learn](https://dev.java/learn/)                                                                            | Modern free learning hub |
 | [Java Language Specification (skim later)](https://docs.oracle.com/javase/specs/)                                      | Precision when confused  |
 
-
 ---
-
-
 
 ## 10. Documentation links (real URLs)
 
@@ -523,10 +469,7 @@ This phase trains a daily coding muscle: small programs, console I/O, and readab
 
 ---
 
-
-
 ## 11. Practice roadmap
-
 
 | Stage                | Goal                                 | Exit criteria              |
 | -------------------- | ------------------------------------ | -------------------------- |
@@ -538,12 +481,9 @@ This phase trains a daily coding muscle: small programs, console I/O, and readab
 | 6. Style             | Readable code                        | Mini-projects A+B complete |
 | 7. Gate              | Ready for OOP                        | Mastery checklist ≥90%     |
 
-
 **Weekly rhythm:** Mon–Fri new skills; Sat mixed drills; Sun refactor + notes cleanup.
 
 ---
-
-
 
 ## 12. Mastery checklist
 

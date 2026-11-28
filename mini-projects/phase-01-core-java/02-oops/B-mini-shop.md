@@ -56,10 +56,10 @@ mini-shop/
 
 ### Step 1 — Models with encapsulation
 
-- [ ] `Product`: id, name, unitPrice (> 0), stock (≥ 0)
-- [ ] `Customer`: id, name, email
-- [ ] Validate in constructors; private fields
-- [ ] Compile stub `Main`
+- [x] `Product`: id, name, unitPrice (> 0), stock (≥ 0)
+- [x] `Customer`: id, name, email
+- [x] Validate in constructors; private fields
+- [x] Compile stub `Main`
   ```bash
   javac -d out src/com/learn/shop/model/*.java src/com/learn/shop/app/Main.java
   java -cp out com.learn.shop.app.Main
@@ -71,9 +71,9 @@ mini-shop/
 
 ### Step 2 — Order & line items (composition)
 
-- [ ] `OrderLine`: productId, quantity, unitPrice snapshot
-- [ ] `Order`: orderId, customerId, list/array of lines, status (OPEN/PAID)
-- [ ] Order “has” lines (composition)—lines don’t exist without the order conceptually
+- [x] `OrderLine`: productId, quantity, unitPrice snapshot
+- [x] `Order`: orderId, customerId, list/array of lines, status (OPEN/PAID)
+- [x] Order “has” lines (composition)—lines don’t exist without the order conceptually
 
 - **Done when:** You can build an order with 2 lines in code.
 
@@ -81,9 +81,9 @@ mini-shop/
 
 ### Step 3 — Catalog in `OrderService`
 
-- [ ] Service holds products + customers + orders
-- [ ] `addProduct`, `registerCustomer`, `listProducts`
-- [ ] Menu wiring for catalog ops
+- [x] Service holds products + customers + orders
+- [x] `addProduct`, `registerCustomer`, `listProducts`
+- [x] Menu wiring for catalog ops
 
 - **Done when:** Add 3 products via menu; list shows them.
 
@@ -91,11 +91,11 @@ mini-shop/
 
 ### Step 4 — Place order (stock rules)
 
-- [ ] `placeOrder(customerId, productIdQty pairs)`:
+- [x] `placeOrder(customerId, productIdQty pairs)`:
   - Validate customer exists
   - Validate stock ≥ qty; decrement stock
   - Create `Order` with line snapshots
-- [ ] Reject oversell with clear message
+- [x] Reject oversell with clear message
 
 - **Done when:** Ordering 2 of stock 1 fails; valid order reduces stock.
 
@@ -103,12 +103,12 @@ mini-shop/
 
 ### Step 5 — `DiscountPolicy` interface
 
-- [ ] `interface DiscountPolicy { double apply(double subtotal, Order order); }`
-- [ ] Implementations:
+- [x] `interface DiscountPolicy { double apply(double subtotal, Order order); }`
+- [x] Implementations:
   - `NoDiscount` → return subtotal
   - `PercentDiscount(percent)` → e.g. 10% off
   - `BulkDiscount` → if total qty ≥ N, apply percent or flat off
-- [ ] Service field `DiscountPolicy policy` settable via constructor or setter
+- [x] Service field `DiscountPolicy policy` settable via constructor or setter
 
 - **Done when:** Same order subtotal yields different totals under two policies.
 
@@ -116,9 +116,9 @@ mini-shop/
 
 ### Step 6 — Polymorphic checkout
 
-- [ ] `checkout(orderId)` computes subtotal → `policy.apply(...)` → store/print total
-- [ ] Call site uses `DiscountPolicy` reference only (no `instanceof` for apply)
-- [ ] Menu: choose policy (None / Percent / Bulk) before checkout
+- [x] `checkout(orderId)` computes subtotal → `policy.apply(...)` → store/print total
+- [x] Call site uses `DiscountPolicy` reference only (no `instanceof` for apply)
+- [x] Menu: choose policy (None / Percent / Bulk) before checkout
 
 - **Done when:** Switching policy changes payable amount without rewriting checkout logic.
 
@@ -126,9 +126,9 @@ mini-shop/
 
 ### Step 7 — List orders & harden
 
-- [ ] List orders with customer, lines, subtotal, discount total
-- [ ] Handle missing ids, qty ≤ 0, empty cart
-- [ ] Keep `Main` free of pricing formulas
+- [x] List orders with customer, lines, subtotal, discount total
+- [x] Handle missing ids, qty ≤ 0, empty cart
+- [x] Keep `Main` free of pricing formulas
 
 - **Done when:** Bad input doesn’t crash; happy path end-to-end works.
 
@@ -136,9 +136,9 @@ mini-shop/
 
 ### Step 8 — README & demo data
 
-- [ ] Seed 3 products + 1 customer on startup
-- [ ] Document compile/run + discount examples
-- [ ] Note: money as `double` is OK for learning; mention `BigDecimal` for later
+- [x] Seed 3 products + 1 customer on startup
+- [x] Document compile/run + discount examples
+- [x] Note: money as `double` is OK for learning; mention `BigDecimal` for later
 
 - **Done when:** Fresh run demos discount switch in <2 minutes.
 
@@ -146,11 +146,11 @@ mini-shop/
 
 ## Definition of Done
 
-- [ ] Product / Customer / Order (+ lines) modeled with encapsulation
-- [ ] Stock-safe place order
-- [ ] `DiscountPolicy` with ≥2 implementations used polymorphically
-- [ ] Thin UI; service owns rules
-- [ ] README verified
+- [x] Product / Customer / Order (+ lines) modeled with encapsulation
+- [x] Stock-safe place order
+- [x] `DiscountPolicy` with ≥2 implementations used polymorphically
+- [x] Thin UI; service owns rules
+- [x] README verified
 
 
 
