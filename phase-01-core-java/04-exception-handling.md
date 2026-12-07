@@ -67,42 +67,42 @@ Every later topic (I/O, JDBC, Spring, concurrency) assumes you can catch what yo
 
 ### Week 1 — Core mechanics (Days 1–7)
 
-- [ ] **Day 1 — Catch & read stack traces**
-  - [ ] **Learn:** [What Is an Exception?](https://docs.oracle.com/javase/tutorial/essential/exceptions/definition.html) · [Catching and Handling Exceptions](https://docs.oracle.com/javase/tutorial/essential/exceptions/handling.html) · [`ArithmeticException` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ArithmeticException.html)
-  - [ ] **Practice:** Catch ArithmeticException / NumberFormatException
+- [x] **Day 1 — Catch & read stack traces**
+  - [x] **Learn:** [What Is an Exception?](https://docs.oracle.com/javase/tutorial/essential/exceptions/definition.html) · [Catching and Handling Exceptions](https://docs.oracle.com/javase/tutorial/essential/exceptions/handling.html) · `ArithmeticException` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ArithmeticException.html)
+  - [x] **Practice:** Catch ArithmeticException / NumberFormatException
     1. Create `ExceptionBasics.java`. In try: `int x = 10 / 0;` catch `ArithmeticException`; print `e.getMessage()`.
     2. In another try: `Integer.parseInt("abc")`; catch `NumberFormatException`.
     3. Call `e.printStackTrace()` once; find **your** class name and line number in the trace.
     4. Write 2 sentences: what each frame means (method → caller).
     5. **Done when:** Both catches run and you can point to your line in the stack trace.
 
-- [ ] **Day 2 — Exception hierarchy**
-  - [ ] **Learn:** [The Catch or Specify Requirement](https://docs.oracle.com/javase/tutorial/essential/exceptions/catchOrSpecify.html) · [Unchecked Exceptions — The Controversy](https://docs.oracle.com/javase/tutorial/essential/exceptions/runtime.html) · [`Throwable` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Throwable.html)
-  - [ ] **Practice:** Draw Throwable tree; classify 10 types
+- [x] **Day 2 — Exception hierarchy**
+  - [x] **Learn:** [The Catch or Specify Requirement](https://docs.oracle.com/javase/tutorial/essential/exceptions/catchOrSpecify.html) · [Unchecked Exceptions — The Controversy](https://docs.oracle.com/javase/tutorial/essential/exceptions/runtime.html) · `Throwable` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Throwable.html)
+  - [x] **Practice:** Draw Throwable tree; classify 10 types
     1. Draw: `Throwable` → `Error` / `Exception` → `RuntimeException` under Exception.
     2. List 10 types (e.g. `IOException`, `SQLException`, `NullPointerException`, `IllegalArgumentException`, `FileNotFoundException`, `ClassCastException`, `InterruptedException`, `NumberFormatException`, `OutOfMemoryError`, `ArithmeticException`).
     3. Mark each checked vs unchecked (or Error).
     4. **Done when:** Diagram + 10 classifications are written in notes.
 
-- [ ] **Day 3 — `finally` cleanup**
-  - [ ] **Learn:** [The finally Block](https://docs.oracle.com/javase/tutorial/essential/exceptions/finally.html)
-  - [ ] **Practice:** finally always runs (even with return)
+- [x] **Day 3 —** `finally` **cleanup**
+  - [x] **Learn:** [The finally Block](https://docs.oracle.com/javase/tutorial/essential/exceptions/finally.html)
+  - [x] **Practice:** finally always runs (even with return)
     1. Method `demoFinally()`: try prints `"try"`, returns 1; finally prints `"finally"`; catch unused.
     2. Call it and print the return value — confirm `"finally"` still printed.
     3. Second demo: throw inside try; catch; finally still prints.
     4. **Done when:** Both demos show finally executing; notes say when finally is skipped (JVM kill — rare).
 
-- [ ] **Day 4 — `throw` for validation**
-  - [ ] **Learn:** [How to Throw Exceptions](https://docs.oracle.com/javase/tutorial/essential/exceptions/throwing.html) · [`IllegalArgumentException` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html)
-  - [ ] **Practice:** Service methods throw on bad input
+- [x] **Day 4 —** `throw` **for validation**
+  - [x] **Learn:** [How to Throw Exceptions](https://docs.oracle.com/javase/tutorial/essential/exceptions/throwing.html) · `IllegalArgumentException` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html)
+  - [x] **Practice:** Service methods throw on bad input
     1. Create `UserService.register(String email, int age)`.
     2. If email blank/null → `throw new IllegalArgumentException("email required")`.
-    3. If age &lt; 0 or &gt; 150 → throw with clear message.
+    3. If age < 0 or > 150 → throw with clear message.
     4. From `main`, call valid once + two invalid (try/catch each).
     5. **Done when:** Valid path succeeds; invalid paths throw and are caught with messages.
 
 - [ ] **Day 5 — Checked exceptions (I/O)**
-  - [ ] **Learn:** [Specifying the Exceptions Thrown by a Method](https://docs.oracle.com/javase/tutorial/essential/exceptions/declaring.html) · [`IOException` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html) · [`FileNotFoundException` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/FileNotFoundException.html)
+  - [ ] **Learn:** [Specifying the Exceptions Thrown by a Method](https://docs.oracle.com/javase/tutorial/essential/exceptions/declaring.html) · `IOException` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html) · `FileNotFoundException` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/FileNotFoundException.html)
   - [ ] **Practice:** Read a file; handle missing file
     1. Create `notes.txt` with 2 lines next to your class (or absolute path).
     2. Use `BufferedReader`/`FileReader` (or `Files.readAllLines`) to print lines.
@@ -110,18 +110,18 @@ Every later topic (I/O, JDBC, Spring, concurrency) assumes you can catch what yo
     4. Note: method must `throws IOException` **or** catch — try both briefly.
     5. **Done when:** Existing file prints; missing file is handled without crash.
 
-- [ ] **Day 6 — Propagate vs handle**
-  - [ ] **Learn:** [Catch or Specify](https://docs.oracle.com/javase/tutorial/essential/exceptions/catchOrSpecify.html) · [Putting It All Together](https://docs.oracle.com/javase/tutorial/essential/exceptions/putItTogether.html)
-  - [ ] **Practice:** Same I/O method, two designs
+- [x] **Day 6 — Propagate vs handle**
+  - [x] **Learn:** [Catch or Specify](https://docs.oracle.com/javase/tutorial/essential/exceptions/catchOrSpecify.html) · [Putting It All Together](https://docs.oracle.com/javase/tutorial/essential/exceptions/putItTogether.html)
+  - [x] **Practice:** Same I/O method, two designs
     1. Version A: `readLines(path)` declares `throws IOException`; `main` catches.
     2. Version B: `readLinesHandled(path)` catches inside and returns `List` or empty + logs message.
     3. Call both from `main` with good and bad paths.
     4. Write 3 sentences: when you’d propagate vs handle at the boundary.
     5. **Done when:** Both versions work and notes explain the tradeoff.
 
-- [ ] **Day 7 — Multi-catch & catch order**
-  - [ ] **Learn:** [Catching Multiple Exception Types](https://docs.oracle.com/javase/tutorial/essential/exceptions/catch.html) · [The try Block](https://docs.oracle.com/javase/tutorial/essential/exceptions/try.html)
-  - [ ] **Practice:** Multi-catch and catch-order lab
+- [x] **Day 7 — Multi-catch & catch order**
+  - [x] **Learn:** [Catching Multiple Exception Types](https://docs.oracle.com/javase/tutorial/essential/exceptions/catch.html) · [The try Block](https://docs.oracle.com/javase/tutorial/essential/exceptions/try.html)
+  - [x] **Practice:** Multi-catch and catch-order lab
     1. Write multi-catch: `catch (NumberFormatException | ArithmeticException e)`.
     2. Intentionally put `catch (Exception e)` **above** a more specific catch — confirm compile error.
     3. Fix order: specific first, general last.
@@ -131,7 +131,7 @@ Every later topic (I/O, JDBC, Spring, concurrency) assumes you can catch what yo
 ### Week 2 — Design & polish (Days 8–14)
 
 - [ ] **Day 8 — Custom exceptions**
-  - [ ] **Learn:** [Creating Exception Classes](https://docs.oracle.com/javase/tutorial/essential/exceptions/creating.html) · [`Exception` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html) · [`RuntimeException` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/RuntimeException.html)
+  - [ ] **Learn:** [Creating Exception Classes](https://docs.oracle.com/javase/tutorial/essential/exceptions/creating.html) · `Exception` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html) · `RuntimeException` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/RuntimeException.html)
   - [ ] **Practice:** LibraryException (checked) + NotFoundException (unchecked)
     1. `class LibraryException extends Exception` with `(String msg)` and `(String msg, Throwable cause)`.
     2. `class NotFoundException extends RuntimeException` with message constructor.
@@ -140,7 +140,7 @@ Every later topic (I/O, JDBC, Spring, concurrency) assumes you can catch what yo
     5. **Done when:** Both types compile and the checked-force behavior is demonstrated.
 
 - [ ] **Day 9 — Wrapping with cause**
-  - [ ] **Learn:** [Chained Exceptions](https://docs.oracle.com/javase/tutorial/essential/exceptions/chained.html) · [`Throwable` constructors](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Throwable.html)
+  - [ ] **Learn:** [Chained Exceptions](https://docs.oracle.com/javase/tutorial/essential/exceptions/chained.html) · `Throwable` [constructors](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Throwable.html)
   - [ ] **Practice:** Catch IO, rethrow domain with cause
     1. In a service: catch `IOException`, `throw new LibraryException("Failed to load catalog", ioEx)`.
     2. In `main`, catch `LibraryException`; print message; print `e.getCause()`.
@@ -148,7 +148,7 @@ Every later topic (I/O, JDBC, Spring, concurrency) assumes you can catch what yo
     4. **Done when:** `getCause()` is non-null and type-matches the IO failure.
 
 - [ ] **Day 10 — Try-with-resources**
-  - [ ] **Learn:** [The try-with-resources Statement](https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html) · [`AutoCloseable` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/AutoCloseable.html)
+  - [ ] **Learn:** [The try-with-resources Statement](https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html) · `AutoCloseable` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/AutoCloseable.html)
   - [ ] **Practice:** try-with-resources vs finally close
     1. Read a file with `try (BufferedReader br = …) { … }` — no manual close.
     2. Rewrite once with manual `close()` in `finally` (older style).
@@ -174,7 +174,7 @@ Every later topic (I/O, JDBC, Spring, concurrency) assumes you can catch what yo
     4. **Done when:** User sees short text; detail goes to err/log; secrets absent.
 
 - [ ] **Day 13 — Robust CLI mini-project**
-  - [ ] **Learn:** [`Scanner` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Scanner.html) · [Exceptions trail hub](https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html)
+  - [ ] **Learn:** `Scanner` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Scanner.html) · [Exceptions trail hub](https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html)
   - [ ] **Practice:** CLI that never crashes on bad input
     1. Menu: `1) Parse int  2) Divide  3) Quit`.
     2. Parse int from line; on failure re-prompt (no crash).
