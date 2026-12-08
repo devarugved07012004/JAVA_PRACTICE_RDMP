@@ -1,0 +1,2 @@
+First line from notes.txt
+Second line from notes.txt
