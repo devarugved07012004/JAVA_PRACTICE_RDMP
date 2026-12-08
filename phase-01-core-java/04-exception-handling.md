@@ -130,26 +130,26 @@ Every later topic (I/O, JDBC, Spring, concurrency) assumes you can catch what yo
 
 ### Week 2 — Design & polish (Days 8–14)
 
-- [ ] **Day 8 — Custom exceptions**
-  - [ ] **Learn:** [Creating Exception Classes](https://docs.oracle.com/javase/tutorial/essential/exceptions/creating.html) · `Exception` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html) · `RuntimeException` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/RuntimeException.html)
-  - [ ] **Practice:** LibraryException (checked) + NotFoundException (unchecked)
+- [x] **Day 8 — Custom exceptions**
+  - [x] **Learn:** [Creating Exception Classes](https://docs.oracle.com/javase/tutorial/essential/exceptions/creating.html) · `Exception` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html) · `RuntimeException` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/RuntimeException.html)
+  - [x] **Practice:** LibraryException (checked) + NotFoundException (unchecked)
     1. `class LibraryException extends Exception` with `(String msg)` and `(String msg, Throwable cause)`.
     2. `class NotFoundException extends RuntimeException` with message constructor.
     3. Method that `throws LibraryException`; method that throws `NotFoundException`.
     4. Show: checked forces handle/declare; unchecked does not.
     5. **Done when:** Both types compile and the checked-force behavior is demonstrated.
 
-- [ ] **Day 9 — Wrapping with cause**
-  - [ ] **Learn:** [Chained Exceptions](https://docs.oracle.com/javase/tutorial/essential/exceptions/chained.html) · `Throwable` [constructors](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Throwable.html)
-  - [ ] **Practice:** Catch IO, rethrow domain with cause
+- [x] **Day 9 — Wrapping with cause**
+  - [x] **Learn:** [Chained Exceptions](https://docs.oracle.com/javase/tutorial/essential/exceptions/chained.html) · `Throwable` [constructors](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Throwable.html)
+  - [x] **Practice:** Catch IO, rethrow domain with cause
     1. In a service: catch `IOException`, `throw new LibraryException("Failed to load catalog", ioEx)`.
     2. In `main`, catch `LibraryException`; print message; print `e.getCause()`.
     3. Confirm cause is the original `IOException`.
     4. **Done when:** `getCause()` is non-null and type-matches the IO failure.
 
-- [ ] **Day 10 — Try-with-resources**
-  - [ ] **Learn:** [The try-with-resources Statement](https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html) · `AutoCloseable` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/AutoCloseable.html)
-  - [ ] **Practice:** try-with-resources vs finally close
+- [x] **Day 10 — Try-with-resources**
+  - [x] **Learn:** [The try-with-resources Statement](https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html) · `AutoCloseable` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/AutoCloseable.html)
+  - [x] **Practice:** try-with-resources vs finally close
     1. Read a file with `try (BufferedReader br = …) { … }` — no manual close.
     2. Rewrite once with manual `close()` in `finally` (older style).
     3. Prefer try-with-resources going forward; delete or comment the manual version.
@@ -157,7 +157,7 @@ Every later topic (I/O, JDBC, Spring, concurrency) assumes you can catch what yo
     5. **Done when:** File read works with try-with-resources and you noted why it’s safer.
 
 - [ ] **Day 11 — Harden an old project**
-  - [ ] **Learn:** Skim [Exceptions trail](https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html)
+  - [x] **Learn:** Skim [Exceptions trail](https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html)
   - [ ] **Practice:** Refactor an older mini-project
     1. Pick Unit Converter, Expense Tracker, or OOP BankAccount.
     2. Replace silent failures / vague returns with `IllegalArgumentException` (or domain exceptions).
@@ -166,25 +166,25 @@ Every later topic (I/O, JDBC, Spring, concurrency) assumes you can catch what yo
     5. **Done when:** Bad input no longer crashes; changes list exists.
 
 - [ ] **Day 12 — User vs detail messages**
-  - [ ] **Learn:** Revisit [Catching and Handling](https://docs.oracle.com/javase/tutorial/essential/exceptions/handling.html) (messages & logging mindset)
-  - [ ] **Practice:** Separate user message from detail/log
+  - [x] **Learn:** Revisit [Catching and Handling](https://docs.oracle.com/javase/tutorial/essential/exceptions/handling.html) (messages & logging mindset)
+  - [x] **Practice:** Separate user message from detail/log
     1. On failure: print user line like `"Could not save. Try again."`
     2. Also print or log detail: exception class + message (simulate log with `System.err`).
     3. Ensure no passwords/tokens appear in either message (add a fake secret field and prove it’s omitted).
     4. **Done when:** User sees short text; detail goes to err/log; secrets absent.
 
-- [ ] **Day 13 — Robust CLI mini-project**
-  - [ ] **Learn:** `Scanner` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Scanner.html) · [Exceptions trail hub](https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html)
-  - [ ] **Practice:** CLI that never crashes on bad input
+- [x] **Day 13 — Robust CLI mini-project**
+  - [x] **Learn:** `Scanner` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Scanner.html) · [Exceptions trail hub](https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html)
+  - [x] **Practice:** CLI that never crashes on bad input
     1. Menu: `1) Parse int  2) Divide  3) Quit`.
     2. Parse int from line; on failure re-prompt (no crash).
     3. Divide two ints; catch divide-by-zero; continue loop.
     4. Quit cleanly.
     5. **Done when:** Spam bad input for 30 seconds — process stays alive.
 
-- [ ] **Day 14 — Mastery gate**
-  - [ ] **Learn:** Recap [Exceptions trail](https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html)
-  - [ ] **Practice:** Checklist + personal guidelines
+- [x] **Day 14 — Mastery gate**
+  - [x] **Learn:** Recap [Exceptions trail](https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html)
+  - [x] **Practice:** Checklist + personal guidelines
     1. Tick §12 checklist honestly.
     2. Write one-page “error handling guidelines”: when checked vs unchecked; where to catch; message rules; try-with-resources default.
     3. Note 2 weak spots to revisit.

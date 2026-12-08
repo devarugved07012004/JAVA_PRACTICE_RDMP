@@ -11,8 +11,8 @@ Menu-driven calculator where **invalid input never crashes** the app. Domain err
 
 ## Prerequisites
 
-- [ ] try/catch/finally, throw, custom exceptions basics
-- [ ] Clean methods and packages from earlier phases
+- [x] try/catch/finally, throw, custom exceptions basics
+- [x] Clean methods and packages from earlier phases
 
 ## Learn (open before coding)
 
@@ -41,76 +41,84 @@ robust-calculator/
 
 ### Step 1 — Custom exceptions
 
-- [ ] `InvalidInputException` (checked or unchecked—pick one style and stick to it)
-- [ ] `CalculationException` for domain math errors (divide by zero, etc.)
-- [ ] Meaningful messages in constructors
-- [ ] Compile exception classes alone first
+- [x] `InvalidInputException` (checked or unchecked—pick one style and stick to it)
+- [x] `CalculationException` for domain math errors (divide by zero, etc.)
+- [x] Meaningful messages in constructors
+- [x] Compile exception classes alone first
+
 - **Done when:** You can `throw new CalculationException("divide by zero")` in a tiny test main.
 
 ### Step 2 — `Calculator` that throws
 
-- [ ] Methods: `add`, `subtract`, `multiply`, `divide(a,b)`
-- [ ] `divide`: if `b == 0` throw `CalculationException` (do **not** return a magic number)
-- [ ] No console printing inside `Calculator`
-- [ ] Compile:
+- [x] Methods: `add`, `subtract`, `multiply`, `divide(a,b)`
+- [x] `divide`: if `b == 0` throw `CalculationException` (do **not** return a magic number)
+- [x] No console printing inside `Calculator`
+- [x] Compile:
   ```bash
   javac -d out src/com/learn/calc/exception/*.java src/com/learn/calc/engine/*.java
   ```
+
 - **Done when:** Unit-style main calling divide(1,0) throws as expected.
 
 ### Step 3 — Parse helpers that throw
 
-- [ ] `parseDouble(String)` → throws `InvalidInputException` on blank/non-numeric
-- [ ] Optional: `parseOperation(String)` for `+ - * /`
-- [ ] Keep parsing out of raw `Scanner.nextDouble` crash path
+- [x] `parseDouble(String)` → throws `InvalidInputException` on blank/non-numeric
+- [x] Optional: `parseOperation(String)` for `+ - * /`
+- [x] Keep parsing out of raw `Scanner.nextDouble` crash path
+
 - **Done when:** `"abc"` yields your exception, not uncaught `NumberFormatException` at UI boundary (wrap/translate).
 
 ### Step 4 — Console loop catches
 
-- [ ] `ConsoleApp` menu: choose op → read two numbers → call Calculator → print result
-- [ ] `catch (InvalidInputException | CalculationException ex)` print `ex.getMessage()` and continue
-- [ ] Never empty `catch`
-- [ ] Quit option
+- [x] `ConsoleApp` menu: choose op → read two numbers → call Calculator → print result
+- [x] `catch (InvalidInputException | CalculationException ex)` print `ex.getMessage()` and continue
+- [x] Never empty `catch`
+- [x] Quit option
+
 - **Done when:** Bad input and /0 show messages; loop continues.
 
 ### Step 5 — Multi-catch / specific order
 
-- [ ] Demonstrate specific catches before broader ones if you use a hierarchy
-- [ ] Optionally catch `Exception` only as last resort logging “unexpected” (still message user)
+- [x] Demonstrate specific catches before broader ones if you use a hierarchy
+- [x] Optionally catch `Exception` only as last resort logging “unexpected” (still message user)
+
 - **Done when:** You can explain catch order in README one-liner.
 
 ### Step 6 — Extra operations (optional but good)
 
-- [ ] `%` modulo with zero divisor guard
-- [ ] Power / sqrt with domain checks (sqrt of negative → CalculationException)
-- [ ] Same throw/catch pattern
+- [x] `%` modulo with zero divisor guard
+- [x] Power / sqrt with domain checks (sqrt of negative → CalculationException)
+- [x] Same throw/catch pattern
+
 - **Done when:** ≥1 extra op follows the same architecture.
 
 ### Step 7 — No logic leak into UI
 
-- [ ] Grep/self-check: no `a/b` division in `ConsoleApp`
-- [ ] All math in `Calculator`
-- [ ] README documents the separation rule
+- [x] Grep/self-check: no `a/b` division in `ConsoleApp`
+- [x] All math in `Calculator`
+- [x] README documents the separation rule
+
 - **Done when:** Architecture rule holds.
 
 ### Step 8 — Demo hardening pass
 
-- [ ] Script: valid add, divide by zero, garbage input, quit
-- [ ] Ensure JVM doesn’t dump stack to user for expected errors (stack OK for unexpected if you choose—document)
-- [ ] Compile full app:
+- [x] Script: valid add, divide by zero, garbage input, quit
+- [x] Ensure JVM doesn’t dump stack to user for expected errors (stack OK for unexpected if you choose—document)
+- [x] Compile full app:
   ```bash
   javac -d out src/com/learn/calc/**/*.java
   java -cp out com.learn.calc.app.Main
   ```
+
 - **Done when:** Demo script passes cleanly.
 
 ## Definition of Done
 
-- [ ] Calculator throws; Console catches/displays
-- [ ] Invalid input never kills the process
-- [ ] Divide-by-zero is a clear domain message
-- [ ] No empty catch blocks
-- [ ] README + demo verified
+- [x] Calculator throws; Console catches/displays
+- [x] Invalid input never kills the process
+- [x] Divide-by-zero is a clear domain message
+- [x] No empty catch blocks
+- [x] README + demo verified
 
 ## Demo script
 
