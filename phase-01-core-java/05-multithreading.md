@@ -70,61 +70,61 @@ This topic builds mental models for **happens-before**, safe publication, and st
 
 ### Week 1 — Threads & shared state (Days 1–7)
 
-- [ ] **Day 1 — Creating threads**
-  - [ ] **Learn:** [Processes and Threads](https://docs.oracle.com/javase/tutorial/essential/concurrency/procthread.html) · [Defining and Starting a Thread](https://docs.oracle.com/javase/tutorial/essential/concurrency/runthread.html) · [`Thread` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Thread.html)
-  - [ ] **Practice:** Two ways to create threads; start vs run
+- [x] **Day 1 — Creating threads**
+  - [x] **Learn:** [Processes and Threads](https://docs.oracle.com/javase/tutorial/essential/concurrency/procthread.html) · [Defining and Starting a Thread](https://docs.oracle.com/javase/tutorial/essential/concurrency/runthread.html) · `Thread` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Thread.html)
+  - [x] **Practice:** Two ways to create threads; start vs run
     1. Create `extends Thread` subclass that prints `Thread.currentThread().getName()` in `run`.
     2. Create `implements Runnable` that does the same; wrap in `new Thread(runnable, "worker-B")`.
     3. Call `start()` on both; confirm interleaved/named output.
     4. Demo mistake: call `run()` instead of `start()` once — note it runs on main.
     5. **Done when:** Both start paths show worker names; run-vs-start difference is noted.
 
-- [ ] **Day 2 — Race conditions**
-  - [ ] **Learn:** [Memory Consistency Errors](https://docs.oracle.com/javase/tutorial/essential/concurrency/memconsist.html) · [Thread Interference](https://docs.oracle.com/javase/tutorial/essential/concurrency/interfere.html)
-  - [ ] **Practice:** Race a shared counter
+- [x] **Day 2 — Race conditions**
+  - [x] **Learn:** [Memory Consistency Errors](https://docs.oracle.com/javase/tutorial/essential/concurrency/memconsist.html) · [Thread Interference](https://docs.oracle.com/javase/tutorial/essential/concurrency/interfere.html)
+  - [x] **Practice:** Race a shared counter
     1. Shared `int counter = 0`; two threads each loop 100_000 times doing `counter++`.
     2. `start` both; `join` both; print final counter.
-    3. Run 5 times; record finals (often &lt; 200_000).
+    3. Run 5 times; record finals (often < 200_000).
     4. Journal 4–6 sentences: why increments race (read-modify-write).
     5. **Done when:** You observed at least one wrong total and explained why.
 
-- [ ] **Day 3 — synchronized**
-  - [ ] **Learn:** [Synchronization](https://docs.oracle.com/javase/tutorial/essential/concurrency/sync.html) · [Intrinsic Locks and Synchronization](https://docs.oracle.com/javase/tutorial/essential/concurrency/locksync.html)
-  - [ ] **Practice:** Fix the counter with synchronized
+- [x] **Day 3 — synchronized**
+  - [x] **Learn:** [Synchronization](https://docs.oracle.com/javase/tutorial/essential/concurrency/sync.html) · [Intrinsic Locks and Synchronization](https://docs.oracle.com/javase/tutorial/essential/concurrency/locksync.html)
+  - [x] **Practice:** Fix the counter with synchronized
     1. Wrap increment in a `synchronized` method or `synchronized (lock) { counter++; }`.
     2. Re-run the Day 2 stress; expect exactly 200_000 every time (try 5 runs).
     3. Optionally compare synchronized method vs block on a private `final Object lock`.
     4. **Done when:** Five consecutive runs print 200_000.
 
-- [ ] **Day 4 — Visibility & volatile**
-  - [ ] **Learn:** [Atomic Access](https://docs.oracle.com/javase/tutorial/essential/concurrency/atomic.html) · [`volatile` in JLS (skim)](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.3.1.4)
-  - [ ] **Practice:** Stop-flag visibility with volatile
+- [x] **Day 4 — Visibility & volatile**
+  - [x] **Learn:** [Atomic Access](https://docs.oracle.com/javase/tutorial/essential/concurrency/atomic.html) · `volatile` [in JLS (skim)](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.3.1.4)
+  - [x] **Practice:** Stop-flag visibility with volatile
     1. Worker loops `while (!stop)` doing light work; main sleeps then sets `stop = true`.
     2. First try **without** `volatile` (may hang on some JVMs/settings — don’t spin forever; kill if needed).
     3. Mark `stop` as `volatile boolean`; confirm worker exits promptly.
     4. Notes: volatile ≠ safe for `counter++`; only visibility/ordering for that flag.
     5. **Done when:** Volatile flag stops the worker; notes warn against using it for compounds.
 
-- [ ] **Day 5 — join & timing**
-  - [ ] **Learn:** [Joins](https://docs.oracle.com/javase/tutorial/essential/concurrency/join.html) · [`Thread.sleep`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Thread.html#sleep(long))
-  - [ ] **Practice:** join workers; timed sleep tasks
+- [x] **Day 5 — join & timing**
+  - [x] **Learn:** [Joins](https://docs.oracle.com/javase/tutorial/essential/concurrency/join.html) · [`Thread.sleep`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Thread.html#sleep(long))
+  - [x] **Practice:** join workers; timed sleep tasks
     1. Start 3 workers that `sleep` 200/400/600 ms then print done.
     2. `join` each (or join in a loop); print `"all done"` only after all finish.
     3. Measure roughly with `System.currentTimeMillis()` before/after.
     4. **Done when:** “all done” never prints before the slowest worker.
 
-- [ ] **Day 6 — Bank account transfers**
-  - [ ] **Learn:** Re-skim [Synchronization](https://docs.oracle.com/javase/tutorial/essential/concurrency/sync.html) · [Liveness](https://docs.oracle.com/javase/tutorial/essential/concurrency/liveness.html)
-  - [ ] **Practice:** Synchronized transfer simulation
+- [x] **Day 6 — Bank account transfers**
+  - [x] **Learn:** Re-skim [Synchronization](https://docs.oracle.com/javase/tutorial/essential/concurrency/sync.html) · [Liveness](https://docs.oracle.com/javase/tutorial/essential/concurrency/liveness.html)
+  - [x] **Practice:** Synchronized transfer simulation
     1. `BankAccount` with `balance`; `synchronized void deposit/withdraw`.
     2. `transfer(from, to, amount)`: withdraw then deposit (synchronize carefully — one account at a time for now is OK).
     3. Many threads transferring between two accounts; assert total money conserved.
     4. Note in journal: lock ordering matters when locking two accounts (preview Day 9).
     5. **Done when:** Total money invariant holds after stress run.
 
-- [ ] **Day 7 — Week review**
-  - [ ] **Learn:** Skim [Concurrency trail hub](https://docs.oracle.com/javase/tutorial/essential/concurrency/index.html)
-  - [ ] **Practice:** One-page “what is a race?”
+- [x] **Day 7 — Week review**
+  - [x] **Learn:** Skim [Concurrency trail hub](https://docs.oracle.com/javase/tutorial/essential/concurrency/index.html)
+  - [x] **Practice:** One-page “what is a race?”
     1. Paste or reference your Day 2 wrong totals.
     2. Explain race in your words + how `synchronized` fixed it.
     3. List start vs run, join, volatile flag use-case in bullet form.
@@ -133,7 +133,7 @@ This topic builds mental models for **happens-before**, safe publication, and st
 ### Week 2 — Locks, deadlock, callables (Days 8–14)
 
 - [ ] **Day 8 — ReentrantLock**
-  - [ ] **Learn:** [Lock Objects](https://docs.oracle.com/javase/tutorial/essential/concurrency/newlocks.html) · [`ReentrantLock` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html)
+  - [ ] **Learn:** [Lock Objects](https://docs.oracle.com/javase/tutorial/essential/concurrency/newlocks.html) · `ReentrantLock` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html)
   - [ ] **Practice:** Counter with ReentrantLock + tryLock
     1. Rewrite Day 3 counter using `ReentrantLock`; always `unlock()` in `finally`.
     2. Add path: `if (lock.tryLock(100, TimeUnit.MILLISECONDS)) { … } else print "busy"`.
@@ -158,7 +158,7 @@ This topic builds mental models for **happens-before**, safe publication, and st
     4. **Done when:** Producer/consumer exchange N items without busy-spin.
 
 - [ ] **Day 11 — Callable & Future**
-  - [ ] **Learn:** [`Callable` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/Callable.html) · [`Future` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/Future.html)
+  - [ ] **Learn:** `Callable` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/Callable.html) · `Future` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/Future.html)
   - [ ] **Practice:** Callable returning a value
     1. `ExecutorService exec = Executors.newSingleThreadExecutor();`
     2. Submit `Callable<Integer>` that returns 42 (or sums 1..n).
@@ -167,7 +167,7 @@ This topic builds mental models for **happens-before**, safe publication, and st
     5. **Done when:** Success path returns value; failure path surfaces cause.
 
 - [ ] **Day 12 — ExecutorService**
-  - [ ] **Learn:** [Executors](https://docs.oracle.com/javase/tutorial/essential/concurrency/executors.html) · [`ExecutorService` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ExecutorService.html)
+  - [ ] **Learn:** [Executors](https://docs.oracle.com/javase/tutorial/essential/concurrency/executors.html) · `ExecutorService` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ExecutorService.html)
   - [ ] **Practice:** Fixed pool submit + shutdown
     1. `Executors.newFixedThreadPool(4)`.
     2. Submit 20 Runnables that print task id + thread name.
@@ -175,7 +175,7 @@ This topic builds mental models for **happens-before**, safe publication, and st
     4. **Done when:** All tasks finish and awaitTermination returns true (or you handle timeout).
 
 - [ ] **Day 13 — Threads vs pools**
-  - [ ] **Learn:** [Thread Pools](https://docs.oracle.com/javase/tutorial/essential/concurrency/pools.html) · [`Executors` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/Executors.html)
+  - [ ] **Learn:** [Thread Pools](https://docs.oracle.com/javase/tutorial/essential/concurrency/pools.html) · `Executors` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/Executors.html)
   - [ ] **Practice:** 1000 Threads vs pool of 8
     1. Time creating/starting/joining 1000 short-lived `Thread`s (tiny work).
     2. Time same work via fixed pool of 8 + shutdown.
@@ -183,7 +183,7 @@ This topic builds mental models for **happens-before**, safe publication, and st
     4. **Done when:** Both approaches complete and timing comparison is written.
 
 - [ ] **Day 14 — Task exceptions**
-  - [ ] **Learn:** [`ExecutionException` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ExecutionException.html) · Revisit [Executors](https://docs.oracle.com/javase/tutorial/essential/concurrency/executors.html)
+  - [ ] **Learn:** `ExecutionException` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ExecutionException.html) · Revisit [Executors](https://docs.oracle.com/javase/tutorial/essential/concurrency/executors.html)
   - [ ] **Practice:** Never-silent pooled failures
     1. Submit tasks where every 5th throws RuntimeException.
     2. For `Future` tasks: `get()` in try/catch and log cause.
@@ -193,7 +193,7 @@ This topic builds mental models for **happens-before**, safe publication, and st
 ### Week 3 — Concurrent collections & pipelines (Days 15–21)
 
 - [ ] **Day 15 — BlockingQueue producer–consumer**
-  - [ ] **Learn:** [High-Level Concurrency Objects](https://docs.oracle.com/javase/tutorial/essential/concurrency/highlevel.html) · [`BlockingQueue` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/BlockingQueue.html)
+  - [ ] **Learn:** [High-Level Concurrency Objects](https://docs.oracle.com/javase/tutorial/essential/concurrency/highlevel.html) · `BlockingQueue` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/BlockingQueue.html)
   - [ ] **Practice:** 1 producer / 2 consumers
     1. `BlockingQueue<Integer> q = new ArrayBlockingQueue<>(10);`
     2. Producer puts 1..50 then poison pills (e.g. -1 twice).
@@ -201,7 +201,7 @@ This topic builds mental models for **happens-before**, safe publication, and st
     4. **Done when:** All 50 items consumed exactly once across both consumers.
 
 - [ ] **Day 16 — ConcurrentHashMap**
-  - [ ] **Learn:** [`ConcurrentHashMap` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html) · [Concurrent Collections](https://docs.oracle.com/javase/tutorial/essential/concurrency/collections.html)
+  - [ ] **Learn:** `ConcurrentHashMap` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html) · [Concurrent Collections](https://docs.oracle.com/javase/tutorial/essential/concurrency/collections.html)
   - [ ] **Practice:** Concurrent word histogram
     1. Split text into words; many threads call `map.merge(word, 1, Integer::sum)`.
     2. Use `ConcurrentHashMap`.
@@ -210,7 +210,7 @@ This topic builds mental models for **happens-before**, safe publication, and st
     5. **Done when:** Concurrent totals match a single-threaded count.
 
 - [ ] **Day 17 — CopyOnWriteArrayList**
-  - [ ] **Learn:** [`CopyOnWriteArrayList` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/CopyOnWriteArrayList.html)
+  - [ ] **Learn:** `CopyOnWriteArrayList` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/CopyOnWriteArrayList.html)
   - [ ] **Practice:** Read-heavy listeners demo
     1. `CopyOnWriteArrayList<String> listeners`; readers iterate often; rare `add`.
     2. Show iteration doesn’t throw CME when another thread adds.
@@ -218,7 +218,7 @@ This topic builds mental models for **happens-before**, safe publication, and st
     4. **Done when:** Concurrent iteration+add works; write-cost note exists.
 
 - [ ] **Day 18 — CompletableFuture basics**
-  - [ ] **Learn:** [`CompletableFuture` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/CompletableFuture.html) · [CompletableFuture (package summary)](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/package-summary.html)
+  - [ ] **Learn:** `CompletableFuture` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/CompletableFuture.html) · [CompletableFuture (package summary)](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/package-summary.html)
   - [ ] **Practice:** supplyAsync → thenApply → thenAccept
     1. `supplyAsync(() -> "hello")`.
     2. `thenApply(String::toUpperCase)`.
@@ -227,7 +227,7 @@ This topic builds mental models for **happens-before**, safe publication, and st
     5. **Done when:** Program prints `HELLO` and exits cleanly.
 
 - [ ] **Day 19 — Combining futures**
-  - [ ] **Learn:** [`CompletableFuture` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/CompletableFuture.html) (`thenCombine`, `allOf`, `orTimeout`)
+  - [ ] **Learn:** `CompletableFuture` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/CompletableFuture.html) (`thenCombine`, `allOf`, `orTimeout`)
   - [ ] **Practice:** thenCombine / allOf / timeout
     1. Two `supplyAsync` ints; `thenCombine` to sum; print.
     2. `CompletableFuture.allOf(f1, f2, f3).join();`
@@ -235,7 +235,7 @@ This topic builds mental models for **happens-before**, safe publication, and st
     4. **Done when:** Combine and allOf demos run; timeout attempted if available.
 
 - [ ] **Day 20 — CF exception handling**
-  - [ ] **Learn:** [`CompletableFuture` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/CompletableFuture.html) (`exceptionally`, `handle`)
+  - [ ] **Learn:** `CompletableFuture` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/CompletableFuture.html) (`exceptionally`, `handle`)
   - [ ] **Practice:** exceptionally and handle
     1. Chain that throws in `supplyAsync`.
     2. Recover with `exceptionally(ex -> fallback)`.
@@ -243,7 +243,7 @@ This topic builds mental models for **happens-before**, safe publication, and st
     4. **Done when:** Both recovery styles print a fallback instead of crashing.
 
 - [ ] **Day 21 — Design notes**
-  - [ ] **Learn:** Skim [Concurrency trail](https://docs.oracle.com/javase/tutorial/essential/concurrency/index.html) · [`BlockingQueue` again](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/BlockingQueue.html)
+  - [ ] **Learn:** Skim [Concurrency trail](https://docs.oracle.com/javase/tutorial/essential/concurrency/index.html) · `BlockingQueue` [again](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/BlockingQueue.html)
   - [ ] **Practice:** Prefer queues over shared mutable state
     1. Write one page: shared mutable objects vs message passing via queues.
     2. Map your Week 4 project idea to “who produces / who consumes.”
@@ -261,7 +261,7 @@ This topic builds mental models for **happens-before**, safe publication, and st
     4. **Done when:** Tasks run concurrently (overlapping timestamps) on pool threads.
 
 - [ ] **Day 23 — Progress tracking**
-  - [ ] **Learn:** [`AtomicInteger` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html) · [`ConcurrentHashMap` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html)
+  - [ ] **Learn:** `AtomicInteger` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html) · `ConcurrentHashMap` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html)
   - [ ] **Practice:** Track progress with atomics / CHM
     1. `AtomicInteger completed`; each task `incrementAndGet` on finish.
     2. Optional: `ConcurrentHashMap` status per task id (`RUNNING`/`DONE`).
@@ -269,7 +269,7 @@ This topic builds mental models for **happens-before**, safe publication, and st
     4. **Done when:** Progress reaches total task count without races.
 
 - [ ] **Day 24 — CF pipeline**
-  - [ ] **Learn:** [`CompletableFuture` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/CompletableFuture.html)
+  - [ ] **Learn:** `CompletableFuture` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/CompletableFuture.html)
   - [ ] **Practice:** Multi-step fake I/O pipeline
     1. Steps: fetch → parse → enrich → save (each sleeps / prints).
     2. Chain with `thenCompose`/`thenApply` on `CompletableFuture`.
@@ -285,7 +285,7 @@ This topic builds mental models for **happens-before**, safe publication, and st
     4. **Done when:** Broken mode fails at least once; fixed mode is green.
 
 - [ ] **Day 26 — Graceful shutdown**
-  - [ ] **Learn:** [Interrupts](https://docs.oracle.com/javase/tutorial/essential/concurrency/interrupt.html) · [`ExecutorService` shutdown](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ExecutorService.html)
+  - [ ] **Learn:** [Interrupts](https://docs.oracle.com/javase/tutorial/essential/concurrency/interrupt.html) · `ExecutorService` [shutdown](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ExecutorService.html)
   - [ ] **Practice:** Cooperative interrupt + shutdown
     1. Long sleeper checks `Thread.currentThread().isInterrupted()` or catches `InterruptedException` and restores interrupt status.
     2. On quit: `shutdown()`; if needed `shutdownNow()`; `awaitTermination`.

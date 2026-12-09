@@ -156,16 +156,16 @@ Every later topic (I/O, JDBC, Spring, concurrency) assumes you can catch what yo
     4. Optional: tiny class implementing `AutoCloseable` that prints `"closed"` in `close()`.
     5. **Done when:** File read works with try-with-resources and you noted why it’s safer.
 
-- [ ] **Day 11 — Harden an old project**
+- [x] **Day 11 — Harden an old project**
   - [x] **Learn:** Skim [Exceptions trail](https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html)
-  - [ ] **Practice:** Refactor an older mini-project
+  - [x] **Practice:** Refactor an older mini-project
     1. Pick Unit Converter, Expense Tracker, or OOP BankAccount.
     2. Replace silent failures / vague returns with `IllegalArgumentException` (or domain exceptions).
     3. Catch at UI boundary; print clear messages; keep looping.
     4. List 3 places you changed in notes.
     5. **Done when:** Bad input no longer crashes; changes list exists.
 
-- [ ] **Day 12 — User vs detail messages**
+- [x] **Day 12 — User vs detail messages**
   - [x] **Learn:** Revisit [Catching and Handling](https://docs.oracle.com/javase/tutorial/essential/exceptions/handling.html) (messages & logging mindset)
   - [x] **Practice:** Separate user message from detail/log
     1. On failure: print user line like `"Could not save. Try again."`
@@ -300,14 +300,14 @@ Every later topic (I/O, JDBC, Spring, concurrency) assumes you can catch what yo
 
 ## 12. Mastery checklist
 
-- [ ] Explains checked vs unchecked exceptions with examples
-- [ ] Reads stack traces and finds the failing line quickly
-- [ ] Uses `try` / `catch` / `finally` correctly
-- [ ] Prefers try-with-resources for `AutoCloseable`
-- [ ] Uses `throw` for invalid states/inputs
-- [ ] Declares `throws` appropriately for checked exceptions
-- [ ] Writes custom exceptions (checked and unchecked) with causes
-- [ ] Avoids empty catches and overly broad catches
-- [ ] Handles errors at UI/boundary; lets domain signal clearly
-- [ ] Refactored at least one prior project for robust error handling
-- [ ] Ready to start [05-multithreading.md](05-multithreading.md)
+- [x] Explains checked vs unchecked exceptions with examples
+- [x] Reads stack traces and finds the failing line quickly
+- [x] Uses `try` / `catch` / `finally` correctly
+- [x] Prefers try-with-resources for `AutoCloseable`
+- [x] Uses `throw` for invalid states/inputs
+- [x] Declares `throws` appropriately for checked exceptions
+- [x] Writes custom exceptions (checked and unchecked) with causes
+- [x] Avoids empty catches and overly broad catches
+- [x] Handles errors at UI/boundary; lets domain signal clearly
+- [x] Refactored at least one prior project for robust error handling
+- [x] Ready to start [05-multithreading.md](05-multithreading.md)
