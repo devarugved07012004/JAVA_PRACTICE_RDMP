@@ -132,26 +132,26 @@ This topic builds mental models for **happens-before**, safe publication, and st
 
 ### Week 2 — Locks, deadlock, callables (Days 8–14)
 
-- [ ] **Day 8 — ReentrantLock**
-  - [ ] **Learn:** [Lock Objects](https://docs.oracle.com/javase/tutorial/essential/concurrency/newlocks.html) · `ReentrantLock` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html)
-  - [ ] **Practice:** Counter with ReentrantLock + tryLock
+- [x] **Day 8 — ReentrantLock**
+  - [x] **Learn:** [Lock Objects](https://docs.oracle.com/javase/tutorial/essential/concurrency/newlocks.html) · `ReentrantLock` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html)
+  - [x] **Practice:** Counter with ReentrantLock + tryLock
     1. Rewrite Day 3 counter using `ReentrantLock`; always `unlock()` in `finally`.
     2. Add path: `if (lock.tryLock(100, TimeUnit.MILLISECONDS)) { … } else print "busy"`.
     3. Stress to 200_000 again.
     4. **Done when:** Count correct and tryLock timeout path is reachable in a demo.
 
-- [ ] **Day 9 — Deadlock**
-  - [ ] **Learn:** [Deadlock](https://docs.oracle.com/javase/tutorial/essential/concurrency/deadlock.html) · [Liveness](https://docs.oracle.com/javase/tutorial/essential/concurrency/liveness.html)
-  - [ ] **Practice:** Cause deadlock, then fix ordering
+- [x] **Day 9 — Deadlock**
+  - [x] **Learn:** [Deadlock](https://docs.oracle.com/javase/tutorial/essential/concurrency/deadlock.html) · [Liveness](https://docs.oracle.com/javase/tutorial/essential/concurrency/liveness.html)
+  - [x] **Practice:** Cause deadlock, then fix ordering
     1. Two locks `a` and `b`; thread1 locks a then b; thread2 locks b then a — with sleeps to force deadlock.
     2. Observe hang; kill process.
     3. Fix: both threads lock in same order (`a` then `b`).
     4. Re-run; confirm completion.
     5. **Done when:** Deadlock reproduced once and fixed with consistent ordering.
 
-- [ ] **Day 10 — wait / notify**
-  - [ ] **Learn:** [Guarded Blocks](https://docs.oracle.com/javase/tutorial/essential/concurrency/guardmeth.html)
-  - [ ] **Practice:** Tiny bounded buffer
+- [x] **Day 10 — wait / notify**
+  - [x] **Learn:** [Guarded Blocks](https://docs.oracle.com/javase/tutorial/essential/concurrency/guardmeth.html)
+  - [x] **Practice:** Tiny bounded buffer
     1. Buffer capacity 1 or 2; `put` waits while full; `take` waits while empty (`wait`/`notifyAll`).
     2. One producer, one consumer thread.
     3. In notes: “prefer `BlockingQueue` in real code — wait/notify is error-prone.”
