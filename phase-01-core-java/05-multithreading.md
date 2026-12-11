@@ -157,34 +157,34 @@ This topic builds mental models for **happens-before**, safe publication, and st
     3. In notes: “prefer `BlockingQueue` in real code — wait/notify is error-prone.”
     4. **Done when:** Producer/consumer exchange N items without busy-spin.
 
-- [ ] **Day 11 — Callable & Future**
-  - [ ] **Learn:** `Callable` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/Callable.html) · `Future` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/Future.html)
-  - [ ] **Practice:** Callable returning a value
+- [x] **Day 11 — Callable & Future**
+  - [x] **Learn:** `Callable` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/Callable.html) · `Future` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/Future.html)
+  - [x] **Practice:** Callable returning a value
     1. `ExecutorService exec = Executors.newSingleThreadExecutor();`
     2. Submit `Callable<Integer>` that returns 42 (or sums 1..n).
     3. `Future.get()`; print result; shutdown.
     4. Submit a failing Callable; catch `ExecutionException` and print cause.
     5. **Done when:** Success path returns value; failure path surfaces cause.
 
-- [ ] **Day 12 — ExecutorService**
-  - [ ] **Learn:** [Executors](https://docs.oracle.com/javase/tutorial/essential/concurrency/executors.html) · `ExecutorService` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ExecutorService.html)
-  - [ ] **Practice:** Fixed pool submit + shutdown
+- [x] **Day 12 — ExecutorService**
+  - [x] **Learn:** [Executors](https://docs.oracle.com/javase/tutorial/essential/concurrency/executors.html) · `ExecutorService` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ExecutorService.html)
+  - [x] **Practice:** Fixed pool submit + shutdown
     1. `Executors.newFixedThreadPool(4)`.
     2. Submit 20 Runnables that print task id + thread name.
     3. `shutdown()` then `awaitTermination(5, SECONDS)`.
     4. **Done when:** All tasks finish and awaitTermination returns true (or you handle timeout).
 
-- [ ] **Day 13 — Threads vs pools**
-  - [ ] **Learn:** [Thread Pools](https://docs.oracle.com/javase/tutorial/essential/concurrency/pools.html) · `Executors` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/Executors.html)
-  - [ ] **Practice:** 1000 Threads vs pool of 8
+- [x] **Day 13 — Threads vs pools**
+  - [x] **Learn:** [Thread Pools](https://docs.oracle.com/javase/tutorial/essential/concurrency/pools.html) · `Executors` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/Executors.html)
+  - [x] **Practice:** 1000 Threads vs pool of 8
     1. Time creating/starting/joining 1000 short-lived `Thread`s (tiny work).
     2. Time same work via fixed pool of 8 + shutdown.
     3. Record both timings in notes; conclude why pools win.
     4. **Done when:** Both approaches complete and timing comparison is written.
 
-- [ ] **Day 14 — Task exceptions**
-  - [ ] **Learn:** `ExecutionException` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ExecutionException.html) · Revisit [Executors](https://docs.oracle.com/javase/tutorial/essential/concurrency/executors.html)
-  - [ ] **Practice:** Never-silent pooled failures
+- [x] **Day 14 — Task exceptions**
+  - [x] **Learn:** `ExecutionException` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ExecutionException.html) · Revisit [Executors](https://docs.oracle.com/javase/tutorial/essential/concurrency/executors.html)
+  - [x] **Practice:** Never-silent pooled failures
     1. Submit tasks where every 5th throws RuntimeException.
     2. For `Future` tasks: `get()` in try/catch and log cause.
     3. For plain `execute(Runnable)`: wrap runnable body in try/catch that logs.
