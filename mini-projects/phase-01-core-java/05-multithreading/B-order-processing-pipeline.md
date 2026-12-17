@@ -11,8 +11,8 @@ Producer enqueues orders; workers validate → charge → notify (use `Thread.sl
 
 ## Prerequisites
 
-- [ ] BlockingQueue, ExecutorService, synchronization/atomics basics
-- [ ] Parallel word-count project recommended
+- [x] BlockingQueue, ExecutorService, synchronization/atomics basics
+- [x] Parallel word-count project recommended
 
 ## Learn (open before coding)
 
@@ -43,9 +43,9 @@ order-pipeline/
 
 ### Step 1 — Order model
 
-- [ ] `Order`: id, customerId, amount, status (NEW/VALIDATED/CHARGED/NOTIFIED/FAILED)
-- [ ] Validation rule: amount > 0; customerId non-blank
-- [ ] Compile stub main
+- [x] `Order`: id, customerId, amount, status (NEW/VALIDATED/CHARGED/NOTIFIED/FAILED)
+- [x] Validation rule: amount > 0; customerId non-blank
+- [x] Compile stub main
   ```bash
   javac -d out src/com/learn/orders/**/*.java
   java -cp out com.learn.orders.app.Main
@@ -54,62 +54,62 @@ order-pipeline/
 
 ### Step 2 — Blocking queue + producer
 
-- [ ] `BlockingQueue<Order> queue = new LinkedBlockingQueue<>(capacity)`
-- [ ] Producer thread (or main) `put`s N sample orders (include 1–2 invalid)
-- [ ] After producing, put poison-pill orders **or** use countdown + interrupt strategy—document choice
+- [x] `BlockingQueue<Order> queue = new LinkedBlockingQueue<>(capacity)`
+- [x] Producer thread (or main) `put`s N sample orders (include 1–2 invalid)
+- [x] After producing, put poison-pill orders **or** use countdown + interrupt strategy—document choice
 - **Done when:** Queue receives all produced orders.
 
 ### Step 3 — Worker stages with fake I/O
 
-- [ ] Worker loop: `take` order → validate → sleep 50–100ms → charge sleep → notify sleep
-- [ ] On validation fail: mark FAILED; do not charge
-- [ ] Use 2–4 worker threads
+- [x] Worker loop: `take` order → validate → sleep 50–100ms → charge sleep → notify sleep
+- [x] On validation fail: mark FAILED; do not charge
+- [x] Use 2–4 worker threads
 - **Done when:** Valid orders reach NOTIFIED; invalid end FAILED.
 
 ### Step 4 — Metrics
 
-- [ ] `PipelineMetrics` with `AtomicInteger` processed, failed, validated
-- [ ] Increment safely from workers
-- [ ] Print metrics at end
+- [x] `PipelineMetrics` with `AtomicInteger` processed, failed, validated
+- [x] Increment safely from workers
+- [x] Print metrics at end
 - **Done when:** processed + failed accounts for all non-poison orders.
 
 ### Step 5 — Orchestrator lifecycle
 
-- [ ] Start producer + workers via ExecutorService
-- [ ] Await producer finish; signal workers to stop; shutdown pool
-- [ ] `awaitTermination`; verify exit
+- [x] Start producer + workers via ExecutorService
+- [x] Await producer finish; signal workers to stop; shutdown pool
+- [x] `awaitTermination`; verify exit
 - **Done when:** No hang after run; metrics printed once.
 
 ### Step 6 — Optional CompletableFuture path
 
-- [ ] Alternative mode: for each order `CompletableFuture.supplyAsync(validate).thenApply(charge).thenAccept(notify)`
-- [ ] Use a common pool or custom executor
-- [ ] `CompletableFuture.allOf(...).join()`
-- [ ] Keep metrics updates thread-safe
+- [x] Alternative mode: for each order `CompletableFuture.supplyAsync(validate).thenApply(charge).thenAccept(notify)`
+- [x] Use a common pool or custom executor
+- [x] `CompletableFuture.allOf(...).join()`
+- [x] Keep metrics updates thread-safe
 - **Done when:** CF mode completes same seed with matching counts (or document differences).
 
 ### Step 7 — Backpressure / capacity demo
 
-- [ ] Set small queue capacity; producer faster than workers
-- [ ] Observe blocking `put` (log timestamps)—understand backpressure
-- [ ] Note findings in README
+- [x] Set small queue capacity; producer faster than workers
+- [x] Observe blocking `put` (log timestamps)—understand backpressure
+- [x] Note findings in README
 - **Done when:** You can explain why bounded queue matters.
 
 ### Step 8 — Harden & document
 
-- [ ] Handle InterruptedException correctly (restore interrupt flag)
-- [ ] No swallowed interrupts
-- [ ] README: thread diagram (producer → queue → workers), shutdown steps, how to run
+- [x] Handle InterruptedException correctly (restore interrupt flag)
+- [x] No swallowed interrupts
+- [x] README: thread diagram (producer → queue → workers), shutdown steps, how to run
 - **Done when:** Demo script passes; process always exits.
 
 ## Definition of Done
 
-- [ ] Producer/queue/workers pipeline runs
-- [ ] Fake I/O sleeps present
-- [ ] Metrics: processed + failures
-- [ ] Clean shutdown
-- [ ] Optional CF path or explicit skip noted
-- [ ] README thread model
+- [x] Producer/queue/workers pipeline runs
+- [x] Fake I/O sleeps present
+- [x] Metrics: processed + failures
+- [x] Clean shutdown
+- [x] Optional CF path or explicit skip noted
+- [x] README thread model
 
 ## Demo script
 
