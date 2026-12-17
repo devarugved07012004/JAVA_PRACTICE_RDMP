@@ -4,6 +4,7 @@ import com.learn.orders.model.Order;
 
 import java.util.List;
 import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.TimeUnit;
 
 public class OrderProducer implements Runnable {
 
@@ -25,12 +26,29 @@ public class OrderProducer implements Runnable {
 
             for (Order order : orders) {
 
-                queue.put(order);
+                long startTime = System.nanoTime();
 
                 System.out.println(
-                    Thread.currentThread().getName()
-                    + " produced Order: "
+                    "Producer attempting Order "
                     + order.getOrderId()
+                    + " | Queue size: "
+                    + queue.size()
+                );
+
+                queue.put(order);
+
+                long endTime = System.nanoTime();
+
+                long waitingTime =
+                        TimeUnit.NANOSECONDS.toMillis(
+                            endTime - startTime
+                        );
+
+                System.out.println(
+                    "Producer added Order "
+                    + order.getOrderId()
+                    + " | Waited: "
+                    + waitingTime + " ms"
                 );
             }
 

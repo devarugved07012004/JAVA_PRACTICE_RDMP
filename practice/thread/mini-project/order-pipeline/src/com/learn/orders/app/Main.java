@@ -3,20 +3,40 @@ package com.learn.orders.app;
 import com.learn.orders.model.Order;
 import com.learn.orders.pipeline.OrderPipeline;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        List<Order> orders = List.of(
+        List<Order> orders = new ArrayList<>();
 
-                new Order(101, "CUST001", 2500),
-                new Order(102, "CUST002", 0),
-                new Order(103, "", 1500),
-                new Order(104, "CUST004", 3000),
-                new Order(105, "CUST005", 4500)
-        );
+        for (int i = 1; i <= 20; i++) {
+
+            int orderId = 100 + i;
+
+            String customerId = "CUST" + i;
+
+            int amount = 1000 + (i * 100);
+
+            // Create two invalid orders
+            if (i == 5) {
+                amount = 0;
+            }
+
+            if (i == 12) {
+                customerId = "";
+            }
+
+            orders.add(
+                new Order(
+                    orderId,
+                    customerId,
+                    amount
+                )
+            );
+        }
 
         OrderPipeline pipeline =
                 new OrderPipeline(orders);

@@ -2,6 +2,7 @@ package com.learn.orders.pipeline;
 
 import com.learn.orders.model.Order;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
@@ -25,7 +26,7 @@ public class OrderPipeline {
 
         this.orders = orders;
 
-        this.queue = new LinkedBlockingQueue<>(10);
+        this.queue = new LinkedBlockingQueue<>(2);
 
         this.metrics = new PipelineMetrics();
     }
@@ -35,15 +36,21 @@ public class OrderPipeline {
         ExecutorService executor =
                 Executors.newFixedThreadPool(workerCount + 1);
 
+        List<Future<?>> workerFutures =
+                new ArrayList<>();
+
         try {
 
             // Step 1: Submit workers
 
             for (int i = 1; i <= workerCount; i++) {
 
-                executor.submit(
-                    new OrderWorker(queue, metrics)
-                );
+                Future<?> future =
+                        executor.submit(
+                            new OrderWorker(queue, metrics)
+                        );
+
+                workerFutures.add(future);
             }
 
             // Step 2: Submit producer
@@ -62,13 +69,22 @@ public class OrderPipeline {
                 "Producer finished. Sending STOP signals."
             );
 
-            // Step 4: Send poison pills
+            // Step 4: Send poison pills with timeout
 
             for (int i = 0; i < workerCount; i++) {
 
-                queue.put(
-                    new Order(-1, "STOP", 0)
+                boolean added = queue.offer(
+                    new Order(-1, "STOP", 0),
+                    5,
+                    TimeUnit.SECONDS
                 );
+
+                if (!added) {
+
+                    throw new IllegalStateException(
+                        "Unable to send STOP signal"
+                    );
+                }
             }
 
             // Step 5: Shutdown executor
@@ -79,58 +95,34 @@ public class OrderPipeline {
 
             boolean finished =
                     executor.awaitTermination(
-                        10, TimeUnit.SECONDS
+                        30, TimeUnit.SECONDS
                     );
 
             if (!finished) {
 
-                System.out.println(
-                    "Executor did not terminate in time."
-                );
-
-                executor.shutdownNow();
-
-            } else {
-
-                System.out.println(
-                    "All workers completed successfully."
+                throw new IllegalStateException(
+                    "Executor shutdown timed out"
                 );
             }
 
-            // Step 7: Print final results
+            // Step 7: Inspect worker Futures
 
-            System.out.println();
-            System.out.println("Final Order Status:");
+            for (Future<?> future : workerFutures) {
 
-            for (Order order : orders) {
-                System.out.println(order);
+                future.get();
             }
 
-            metrics.printMetrics(orders.size());
+            System.out.println(
+                "All workers completed successfully."
+            );
 
-            // Step 8: Verify invariant
+            // Step 8: Print results
 
-            int totalCompleted =
-                    metrics.getProcessed() + metrics.getFailed();
-
-            if (totalCompleted == orders.size()) {
-
-                System.out.println(
-                    "All orders accounted for!"
-                );
-
-            } else {
-
-                System.out.println(
-                    "WARNING: Order count mismatch!"
-                );
-            }
+            printResults();
 
         } catch (InterruptedException e) {
 
             Thread.currentThread().interrupt();
-
-            executor.shutdownNow();
 
             System.out.println(
                 "Pipeline interrupted."
@@ -138,17 +130,66 @@ public class OrderPipeline {
 
         } catch (ExecutionException e) {
 
-            executor.shutdownNow();
+            System.out.println(
+                "Worker or producer failed: "
+                + e.getCause()
+            );
+
+        } catch (RuntimeException e) {
 
             System.out.println(
-                "Pipeline failed: " + e.getCause()
+                "Pipeline error: " + e.getMessage()
             );
 
         } finally {
 
-            if (!executor.isShutdown()) {
+            if (!executor.isTerminated()) {
+
                 executor.shutdownNow();
+
+                try {
+
+                    if (!executor.awaitTermination(
+                            5, TimeUnit.SECONDS)) {
+
+                        System.out.println(
+                            "WARNING: Some tasks did not terminate"
+                        );
+                    }
+
+                } catch (InterruptedException e) {
+
+                    Thread.currentThread().interrupt();
+                }
             }
+        }
+    }
+
+    private void printResults() {
+
+        System.out.println();
+        System.out.println("Final Order Status:");
+
+        for (Order order : orders) {
+            System.out.println(order);
+        }
+
+        metrics.printMetrics(orders.size());
+
+        int totalCompleted =
+                metrics.getProcessed() + metrics.getFailed();
+
+        if (totalCompleted == orders.size()) {
+
+            System.out.println(
+                "All orders accounted for!"
+            );
+
+        } else {
+
+            System.out.println(
+                "WARNING: Order count mismatch!"
+            );
         }
     }
 }

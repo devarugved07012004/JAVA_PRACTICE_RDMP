@@ -300,9 +300,9 @@ This topic builds mental models for **happens-before**, safe publication, and st
     3. Document: shutdown sequence.
     4. **Done when:** One-page thread-model doc matches the running code.
 
-- [ ] **Day 28 — Mastery gate**
-  - [ ] **Learn:** Recap [Concurrency trail](https://docs.oracle.com/javase/tutorial/essential/concurrency/index.html)
-  - [ ] **Practice:** Checklist + optional deadlock quiz
+- [x] **Day 28 — Mastery gate**
+  - [x] **Learn:** Recap [Concurrency trail](https://docs.oracle.com/javase/tutorial/essential/concurrency/index.html)
+  - [x] **Practice:** Checklist + optional deadlock quiz
     1. Tick §12 checklist only for demoable skills.
     2. Optional: re-code Day 9 deadlock killer from memory.
     3. Note weak areas (CF, locks, queues).
@@ -429,16 +429,16 @@ This topic builds mental models for **happens-before**, safe publication, and st
 
 ## 12. Mastery checklist
 
-- [ ] Creates tasks with `Runnable` and `Callable` correctly
-- [ ] Explains race conditions and demonstrates a fix
-- [ ] Uses `synchronized` and knows lock scope matters
-- [ ] Uses `ReentrantLock` for at least one example
-- [ ] Can create, explain, and eliminate a simple deadlock
-- [ ] Submits work to `ExecutorService` and shuts it down safely
-- [ ] Uses `Future` results and handles task exceptions
-- [ ] Builds a producer–consumer with `BlockingQueue`
-- [ ] Updates shared maps safely (`ConcurrentHashMap` or locking)
-- [ ] Composes simple `CompletableFuture` pipelines
-- [ ] Treats interruption as cooperative cancellation
-- [ ] Completed a concurrency mini-project with notes on shared state
-- [ ] Ready to start [06-java8-plus.md](06-java8-plus.md)
+- [x] Creates tasks with `Runnable` and `Callable` correctly
+- [x] Explains race conditions and demonstrates a fix
+- [x] Uses `synchronized` and knows lock scope matters
+- [x] Uses `ReentrantLock` for at least one example
+- [x] Can create, explain, and eliminate a simple deadlock
+- [x] Submits work to `ExecutorService` and shuts it down safely
+- [x] Uses `Future` results and handles task exceptions
+- [x] Builds a producer–consumer with `BlockingQueue`
+- [x] Updates shared maps safely (`ConcurrentHashMap` or locking)
+- [x] Composes simple `CompletableFuture` pipelines
+- [x] Treats interruption as cooperative cancellation
+- [x] Completed a concurrency mini-project with notes on shared state
+- [x] Ready to start [06-java8-plus.md](06-java8-plus.md)

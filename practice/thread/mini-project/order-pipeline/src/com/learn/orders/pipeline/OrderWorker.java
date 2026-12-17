@@ -23,12 +23,11 @@ public class OrderWorker implements Runnable {
 
         try {
 
-            while (true) {
+            while (!Thread.currentThread().isInterrupted()) {
 
-                // Step 1: Take order
                 Order order = queue.take();
 
-                // Step 2: Check poison pill
+                // Poison pill
                 if (order.getOrderId() == -1) {
 
                     System.out.println(
@@ -39,61 +38,7 @@ public class OrderWorker implements Runnable {
                     break;
                 }
 
-                // Step 3: Validate order
-                System.out.println(
-                    Thread.currentThread().getName()
-                    + " validating Order "
-                    + order.getOrderId()
-                );
-
-                Thread.sleep(50);
-
-                if (!order.isValid()) {
-
-                    order.setStatus(OrderStatus.FAILED);
-
-                    metrics.incrementFailed();
-
-                    System.out.println(
-                        "Order " + order.getOrderId()
-                        + " FAILED validation"
-                    );
-
-                    continue;
-                }
-
-                order.setStatus(OrderStatus.VALIDATED);
-
-                metrics.incrementValidated();
-
-                // Step 4: Charge order
-                System.out.println(
-                    Thread.currentThread().getName()
-                    + " charging Order "
-                    + order.getOrderId()
-                );
-
-                Thread.sleep(100);
-
-                order.setStatus(OrderStatus.CHARGED);
-
-                // Step 5: Notify customer
-                System.out.println(
-                    Thread.currentThread().getName()
-                    + " notifying Order "
-                    + order.getOrderId()
-                );
-
-                Thread.sleep(100);
-
-                order.setStatus(OrderStatus.NOTIFIED);
-
-                metrics.incrementProcessed();
-
-                System.out.println(
-                    "Order " + order.getOrderId()
-                    + " completed successfully"
-                );
+                processOrder(order);
             }
 
         } catch (InterruptedException e) {
@@ -105,5 +50,88 @@ public class OrderWorker implements Runnable {
                 + " interrupted"
             );
         }
+    }
+
+    private void processOrder(Order order)
+            throws InterruptedException {
+
+        try {
+
+            // Stage 1: Validation
+
+            System.out.println(
+                Thread.currentThread().getName()
+                + " validating Order "
+                + order.getOrderId()
+            );
+
+            Thread.sleep(100);
+
+            if (!order.isValid()) {
+
+                markFailed(order, "Invalid order details");
+
+                return;
+            }
+
+            order.setStatus(OrderStatus.VALIDATED);
+
+            metrics.incrementValidated();
+
+            // Stage 2: Charging
+
+            System.out.println(
+                Thread.currentThread().getName()
+                + " charging Order "
+                + order.getOrderId()
+            );
+
+            Thread.sleep(300);
+
+            // Simulated payment failure
+            if (order.getOrderId() == 110) {
+
+                throw new RuntimeException(
+                    "Payment service failed"
+                );
+            }
+
+            order.setStatus(OrderStatus.CHARGED);
+
+            // Stage 3: Notification
+
+            System.out.println(
+                Thread.currentThread().getName()
+                + " notifying Order "
+                + order.getOrderId()
+            );
+
+            Thread.sleep(300);
+
+            order.setStatus(OrderStatus.NOTIFIED);
+
+            metrics.incrementProcessed();
+
+            System.out.println(
+                "Order " + order.getOrderId()
+                + " completed successfully"
+            );
+
+        } catch (RuntimeException e) {
+
+            markFailed(order, e.getMessage());
+        }
+    }
+
+    private void markFailed(Order order, String reason) {
+
+        order.setStatus(OrderStatus.FAILED);
+
+        metrics.incrementFailed();
+
+        System.out.println(
+            "Order " + order.getOrderId()
+            + " FAILED: " + reason
+        );
     }
 }
