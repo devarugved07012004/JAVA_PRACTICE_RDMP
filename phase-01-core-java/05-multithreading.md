@@ -192,59 +192,59 @@ This topic builds mental models for **happens-before**, safe publication, and st
 
 ### Week 3 — Concurrent collections & pipelines (Days 15–21)
 
-- [ ] **Day 15 — BlockingQueue producer–consumer**
-  - [ ] **Learn:** [High-Level Concurrency Objects](https://docs.oracle.com/javase/tutorial/essential/concurrency/highlevel.html) · `BlockingQueue` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/BlockingQueue.html)
-  - [ ] **Practice:** 1 producer / 2 consumers
+- [x] **Day 15 — BlockingQueue producer–consumer**
+  - [x] **Learn:** [High-Level Concurrency Objects](https://docs.oracle.com/javase/tutorial/essential/concurrency/highlevel.html) · `BlockingQueue` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/BlockingQueue.html)
+  - [x] **Practice:** 1 producer / 2 consumers
     1. `BlockingQueue<Integer> q = new ArrayBlockingQueue<>(10);`
     2. Producer puts 1..50 then poison pills (e.g. -1 twice).
     3. Two consumers `take` until poison; print consumed counts.
     4. **Done when:** All 50 items consumed exactly once across both consumers.
 
-- [ ] **Day 16 — ConcurrentHashMap**
-  - [ ] **Learn:** `ConcurrentHashMap` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html) · [Concurrent Collections](https://docs.oracle.com/javase/tutorial/essential/concurrency/collections.html)
-  - [ ] **Practice:** Concurrent word histogram
+- [x] **Day 16 — ConcurrentHashMap**
+  - [x] **Learn:** `ConcurrentHashMap` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html) · [Concurrent Collections](https://docs.oracle.com/javase/tutorial/essential/concurrency/collections.html)
+  - [x] **Practice:** Concurrent word histogram
     1. Split text into words; many threads call `map.merge(word, 1, Integer::sum)`.
     2. Use `ConcurrentHashMap`.
     3. Join threads; print top counts.
     4. Optional: contrast broken `HashMap` under same stress (may throw or wrong counts).
     5. **Done when:** Concurrent totals match a single-threaded count.
 
-- [ ] **Day 17 — CopyOnWriteArrayList**
-  - [ ] **Learn:** `CopyOnWriteArrayList` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/CopyOnWriteArrayList.html)
-  - [ ] **Practice:** Read-heavy listeners demo
+- [x] **Day 17 — CopyOnWriteArrayList**
+  - [x] **Learn:** `CopyOnWriteArrayList` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/CopyOnWriteArrayList.html)
+  - [x] **Practice:** Read-heavy listeners demo
     1. `CopyOnWriteArrayList<String> listeners`; readers iterate often; rare `add`.
     2. Show iteration doesn’t throw CME when another thread adds.
     3. Notes: write copies whole array — bad for write-heavy.
     4. **Done when:** Concurrent iteration+add works; write-cost note exists.
 
-- [ ] **Day 18 — CompletableFuture basics**
-  - [ ] **Learn:** `CompletableFuture` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/CompletableFuture.html) · [CompletableFuture (package summary)](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/package-summary.html)
-  - [ ] **Practice:** supplyAsync → thenApply → thenAccept
+- [x] **Day 18 — CompletableFuture basics**
+  - [x] **Learn:** `CompletableFuture` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/CompletableFuture.html) · [CompletableFuture (package summary)](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/package-summary.html)
+  - [x] **Practice:** supplyAsync → thenApply → thenAccept
     1. `supplyAsync(() -> "hello")`.
     2. `thenApply(String::toUpperCase)`.
     3. `thenAccept(System.out::println)`.
     4. `join()` on the chain so main waits.
     5. **Done when:** Program prints `HELLO` and exits cleanly.
 
-- [ ] **Day 19 — Combining futures**
-  - [ ] **Learn:** `CompletableFuture` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/CompletableFuture.html) (`thenCombine`, `allOf`, `orTimeout`)
-  - [ ] **Practice:** thenCombine / allOf / timeout
+- [x] **Day 19 — Combining futures**
+  - [x] **Learn:** `CompletableFuture` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/CompletableFuture.html) (`thenCombine`, `allOf`, `orTimeout`)
+  - [x] **Practice:** thenCombine / allOf / timeout
     1. Two `supplyAsync` ints; `thenCombine` to sum; print.
     2. `CompletableFuture.allOf(f1, f2, f3).join();`
     3. If JDK 9+: `orTimeout(1, SECONDS)` on a slow future; handle `TimeoutException`.
     4. **Done when:** Combine and allOf demos run; timeout attempted if available.
 
-- [ ] **Day 20 — CF exception handling**
-  - [ ] **Learn:** `CompletableFuture` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/CompletableFuture.html) (`exceptionally`, `handle`)
-  - [ ] **Practice:** exceptionally and handle
+- [x] **Day 20 — CF exception handling**
+  - [x] **Learn:** `CompletableFuture` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/CompletableFuture.html) (`exceptionally`, `handle`)
+  - [x] **Practice:** exceptionally and handle
     1. Chain that throws in `supplyAsync`.
     2. Recover with `exceptionally(ex -> fallback)`.
     3. Alternate demo with `handle((ok, ex) -> …)` branching on null ex.
     4. **Done when:** Both recovery styles print a fallback instead of crashing.
 
-- [ ] **Day 21 — Design notes**
-  - [ ] **Learn:** Skim [Concurrency trail](https://docs.oracle.com/javase/tutorial/essential/concurrency/index.html) · `BlockingQueue` [again](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/BlockingQueue.html)
-  - [ ] **Practice:** Prefer queues over shared mutable state
+- [x] **Day 21 — Design notes**
+  - [x] **Learn:** Skim [Concurrency trail](https://docs.oracle.com/javase/tutorial/essential/concurrency/index.html) · `BlockingQueue` [again](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/BlockingQueue.html)
+  - [x] **Practice:** Prefer queues over shared mutable state
     1. Write one page: shared mutable objects vs message passing via queues.
     2. Map your Week 4 project idea to “who produces / who consumes.”
     3. List 3 tools you’ll use (pool, BlockingQueue, CF, CHM…).
