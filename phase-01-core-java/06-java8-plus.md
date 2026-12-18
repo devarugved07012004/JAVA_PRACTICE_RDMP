@@ -68,62 +68,62 @@ This topic upgrades your Phase 1 library project from imperative loops to clear,
 
 ### Week 1 — Lambdas & Streams core (Days 1–7)
 
-- [ ] **Day 1 — Lambdas & functional interfaces**
-  - [ ] **Learn:** [Lambda Expressions](https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html) · [`@FunctionalInterface` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/FunctionalInterface.html)
-  - [ ] **Practice:** Lambdas + @FunctionalInterface demo
+- [x] **Day 1 — Lambdas & functional interfaces**
+  - [x] **Learn:** [Lambda Expressions](https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html) · `@FunctionalInterface` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/FunctionalInterface.html)
+  - [x] **Practice:** Lambdas + @FunctionalInterface demo
     1. Sort `List<String>` with anonymous `Comparator`, then rewrite as `(a, b) -> a.compareToIgnoreCase(b)`.
     2. Replace anonymous `Runnable` with `() -> System.out.println("hi")` and run on a `Thread`.
     3. Create `@FunctionalInterface interface StringOp { String apply(String s); }` and use a lambda.
     4. Try adding a second abstract method — confirm compile error.
     5. **Done when:** Both rewrites run and the FI demo shows the single-abstract-method rule.
 
-- [ ] **Day 2 — Common functional interfaces**
-  - [ ] **Learn:** [`java.util.function` package](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/package-summary.html) · [`Predicate`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Predicate.html) · [`Function`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html)
-  - [ ] **Practice:** Predicate / Function / Consumer / Supplier utilities
+- [x] **Day 2 — Common functional interfaces**
+  - [x] **Learn:** `java.util.function` [package](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/package-summary.html) · [`Predicate`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Predicate.html) · [`Function`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html)
+  - [x] **Practice:** Predicate / Function / Consumer / Supplier utilities
     1. `Predicate<String> nonBlank = s -> s != null && !s.isBlank();` test 3 inputs.
     2. `Function<String, Integer> len = String::length;` (or lambda) map a list of words.
     3. `Consumer<String> printer = System.out::println;` forEach.
     4. `Supplier<LocalDate> today = LocalDate::now;` print once.
     5. **Done when:** All four interfaces used from `main` with printed results.
 
-- [ ] **Day 3 — Method references**
-  - [ ] **Learn:** [Method References](https://docs.oracle.com/javase/tutorial/java/javaOO/methodreferences.html)
-  - [ ] **Practice:** Convert single-call lambdas to method refs
+- [x] **Day 3 — Method references**
+  - [x] **Learn:** [Method References](https://docs.oracle.com/javase/tutorial/java/javaOO/methodreferences.html)
+  - [x] **Practice:** Convert single-call lambdas to method refs
     1. Start with lambdas: `list.forEach(s -> System.out.println(s))`, `list.stream().map(s -> s.toUpperCase())`.
     2. Rewrite to `System.out::println`, `String::toUpperCase`.
     3. Demo `Person::new` as a `Supplier` or `Function` for construction.
     4. Keep a side-by-side comment: lambda vs method ref.
     5. **Done when:** At least three method refs compile and behave identically to lambdas.
 
-- [ ] **Day 4 — Stream pipeline basics**
-  - [ ] **Learn:** [Aggregate Operations](https://docs.oracle.com/javase/tutorial/collections/streams/index.html) · [`Stream` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Stream.html)
-  - [ ] **Practice:** filter + map + collect
+- [x] **Day 4 — Stream pipeline basics**
+  - [x] **Learn:** [Aggregate Operations](https://docs.oracle.com/javase/tutorial/collections/streams/index.html) · `Stream` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Stream.html)
+  - [x] **Practice:** filter + map + collect
     1. Create `List<String> words` with mixed lengths/cases.
     2. Pipeline: `filter(w -> w.length() > 3).map(String::toLowerCase).collect(Collectors.toList())`.
     3. Print input and output.
     4. Confirm original list unchanged.
     5. **Done when:** Output list matches filter+map rules and source list is intact.
 
-- [ ] **Day 5 — Intermediate ops**
-  - [ ] **Learn:** [Intermediate and Terminal Operations](https://docs.oracle.com/javase/tutorial/collections/streams/index.html) · [`Stream` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Stream.html) (`distinct`, `sorted`, `limit`, `skip`)
-  - [ ] **Practice:** distinct / sorted / limit / skip
+- [x] **Day 5 — Intermediate ops**
+  - [x] **Learn:** [Intermediate and Terminal Operations](https://docs.oracle.com/javase/tutorial/collections/streams/index.html) · `Stream` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Stream.html) (`distinct`, `sorted`, `limit`, `skip`)
+  - [x] **Practice:** distinct / sorted / limit / skip
     1. Stream of ints with duplicates: `distinct().sorted().toList()` (or collect).
     2. Same stream source: `skip(2).limit(3)` — print window.
     3. Note: encounter order for `distinct` on ordered streams is stable for first occurrences.
     4. **Done when:** Distinct sorted list and skip/limit window match hand expectations.
 
-- [ ] **Day 6 — Matching & finding**
-  - [ ] **Learn:** [`Stream` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Stream.html) (`anyMatch`, `allMatch`, `findFirst`, `findAny`) · [Reduction (find/match context)](https://docs.oracle.com/javase/tutorial/collections/streams/reduction.html)
-  - [ ] **Practice:** anyMatch / allMatch / findFirst vs findAny
+- [x] **Day 6 — Matching & finding**
+  - [x] **Learn:** `Stream` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Stream.html) (`anyMatch`, `allMatch`, `findFirst`, `findAny`) · [Reduction (find/match context)](https://docs.oracle.com/javase/tutorial/collections/streams/reduction.html)
+  - [x] **Practice:** anyMatch / allMatch / findFirst vs findAny
     1. On a list of ints: `anyMatch(n -> n < 0)`, `allMatch(n -> n > 0)`, `noneMatch`.
     2. `findFirst` on ordered list; print `Optional`.
     3. On a parallel stream, call `findAny` once; note it may not be first.
     4. Notes: prefer `findFirst` when order matters.
     5. **Done when:** Match results correct; findFirst vs findAny difference noted.
 
-- [ ] **Day 7 — reduce vs collect**
-  - [ ] **Learn:** [Reduction](https://docs.oracle.com/javase/tutorial/collections/streams/reduction.html) · [`Collectors` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Collectors.html)
-  - [ ] **Practice:** Sum/average two ways
+- [x] **Day 7 — reduce vs collect**
+  - [x] **Learn:** [Reduction](https://docs.oracle.com/javase/tutorial/collections/streams/reduction.html) · `Collectors` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Collectors.html)
+  - [x] **Practice:** Sum/average two ways
     1. Sum with `stream.reduce(0, Integer::sum)` (on `Stream<Integer>` or mapToInt).
     2. Sum/average with `Collectors.summingInt` / `averagingInt` (or `IntSummaryStatistics`).
     3. Print both; confirm they agree.
@@ -132,7 +132,7 @@ This topic upgrades your Phase 1 library project from imperative loops to clear,
 ### Week 2 — Collectors, Optional, Date/Time (Days 8–14)
 
 - [ ] **Day 8 — groupingBy & friends**
-  - [ ] **Learn:** [`Collectors` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Collectors.html) · [Collecting with Collectors (tutorial)](https://docs.oracle.com/javase/tutorial/collections/streams/reduction.html)
+  - [ ] **Learn:** `Collectors` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Collectors.html) · [Collecting with Collectors (tutorial)](https://docs.oracle.com/javase/tutorial/collections/streams/reduction.html)
   - [ ] **Practice:** groupingBy, partitioningBy, joining
     1. `Person` list with name/age; `groupingBy(p -> p.getAge() / 10 * 10)` (decade bands).
     2. `partitioningBy(p -> p.getAge() >= 18)` → adults vs minors.
@@ -141,7 +141,7 @@ This topic upgrades your Phase 1 library project from imperative loops to clear,
     5. **Done when:** Groups, partitions, and joined string match sample data.
 
 - [ ] **Day 9 — toMap & merges**
-  - [ ] **Learn:** [`Collectors.toMap`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Collectors.html#toMap(java.util.function.Function,java.util.function.Function)) · [`Map.merge` idea via Map API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html)
+  - [ ] **Learn:** [`Collectors.toMap`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Collectors.html#toMap(java.util.function.Function,java.util.function.Function)) · `Map.merge` [idea via Map API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html)
   - [ ] **Practice:** toMap with collision merge
     1. Build stream that produces duplicate keys on purpose.
     2. First `toMap` without merge — observe `IllegalStateException`.
@@ -157,7 +157,7 @@ This topic upgrades your Phase 1 library project from imperative loops to clear,
     4. **Done when:** Flat list equals concatenation of inners.
 
 - [ ] **Day 11 — Optional**
-  - [ ] **Learn:** [`Optional` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html) · [dev.java — Learn (modern Java)](https://dev.java/learn/)
+  - [ ] **Learn:** `Optional` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html) · [dev.java — Learn (modern Java)](https://dev.java/learn/)
   - [ ] **Practice:** Service returns Optional; no naked get()
     1. `Optional<User> findById(String id)` returning `Optional.of` / `empty`.
     2. Caller uses `map`, `flatMap`, `orElse`, `orElseThrow` — never bare `get()`.
@@ -165,7 +165,7 @@ This topic upgrades your Phase 1 library project from imperative loops to clear,
     4. **Done when:** Missing id path is safe; present path prints user.
 
 - [ ] **Day 12 — java.time basics**
-  - [ ] **Learn:** [Date-Time trail](https://docs.oracle.com/javase/tutorial/datetime/index.html) · [`LocalDate` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html)
+  - [ ] **Learn:** [Date-Time trail](https://docs.oracle.com/javase/tutorial/datetime/index.html) · `LocalDate` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html)
   - [ ] **Practice:** LocalDate / LocalDateTime create & compare
     1. `LocalDate.of(2026, 10, 22)`, `LocalDate.now()`, `plusDays(7)`, `minusMonths(1)`.
     2. Compare with `isBefore` / `isAfter` / `ChronoUnit.DAYS.between`.
@@ -173,7 +173,7 @@ This topic upgrades your Phase 1 library project from imperative loops to clear,
     4. **Done when:** Plus/minus and comparison prints match calendar expectations.
 
 - [ ] **Day 13 — Zones, Instant, formatting**
-  - [ ] **Learn:** [Time Zone and Offset](https://docs.oracle.com/javase/tutorial/datetime/iso/timezones.html) · [`Instant` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Instant.html) · [`DateTimeFormatter` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/format/DateTimeFormatter.html)
+  - [ ] **Learn:** [Time Zone and Offset](https://docs.oracle.com/javase/tutorial/datetime/iso/timezones.html) · `Instant` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Instant.html) · `DateTimeFormatter` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/format/DateTimeFormatter.html)
   - [ ] **Practice:** Instant, zones, format/parse
     1. `Instant.now()`; convert to `ZonedDateTime` in `ZoneId.of("Asia/Kolkata")` and `"UTC"`.
     2. Format with `DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")`.
@@ -209,7 +209,7 @@ This topic upgrades your Phase 1 library project from imperative loops to clear,
     5. **Done when:** Three anti-pattern notes exist (demo optional but ideal).
 
 - [ ] **Day 17 — Primitive streams**
-  - [ ] **Learn:** [`IntStream` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/IntStream.html) · [Primitive Stream Specializations](https://docs.oracle.com/javase/tutorial/collections/streams/reduction.html)
+  - [ ] **Learn:** `IntStream` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/IntStream.html) · [Primitive Stream Specializations](https://docs.oracle.com/javase/tutorial/collections/streams/reduction.html)
   - [ ] **Practice:** IntStream / LongStream without boxing
     1. `IntStream.rangeClosed(1, 1_000_000).sum()`.
     2. Contrast mentally with `Stream<Integer>` boxing cost (note it).
@@ -234,7 +234,7 @@ This topic upgrades your Phase 1 library project from imperative loops to clear,
     4. **Done when:** Report matches manual group counts for seed data.
 
 - [ ] **Day 20 — Optional + Stream cleanups**
-  - [ ] **Learn:** [`Optional.stream`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html#stream()) · [`Stream` API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Stream.html)
+  - [ ] **Learn:** [`Optional.stream`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html#stream()) · `Stream` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Stream.html)
   - [ ] **Practice:** Optional.stream flatMap cleanup
     1. Have `List<Optional<T>>` or stream of ids mapped to `Optional`.
     2. Use `.flatMap(Optional::stream)` (Java 9+) to drop empties.
