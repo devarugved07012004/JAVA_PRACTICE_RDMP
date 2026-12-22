@@ -131,58 +131,58 @@ This topic upgrades your Phase 1 library project from imperative loops to clear,
 
 ### Week 2 — Collectors, Optional, Date/Time (Days 8–14)
 
-- [ ] **Day 8 — groupingBy & friends**
-  - [ ] **Learn:** `Collectors` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Collectors.html) · [Collecting with Collectors (tutorial)](https://docs.oracle.com/javase/tutorial/collections/streams/reduction.html)
-  - [ ] **Practice:** groupingBy, partitioningBy, joining
+- [x] **Day 8 — groupingBy & friends**
+  - [x] **Learn:** `Collectors` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Collectors.html) · [Collecting with Collectors (tutorial)](https://docs.oracle.com/javase/tutorial/collections/streams/reduction.html)
+  - [x] **Practice:** groupingBy, partitioningBy, joining
     1. `Person` list with name/age; `groupingBy(p -> p.getAge() / 10 * 10)` (decade bands).
     2. `partitioningBy(p -> p.getAge() >= 18)` → adults vs minors.
     3. `joining(", ")` on names.
     4. Print all three results.
     5. **Done when:** Groups, partitions, and joined string match sample data.
 
-- [ ] **Day 9 — toMap & merges**
-  - [ ] **Learn:** [`Collectors.toMap`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Collectors.html#toMap(java.util.function.Function,java.util.function.Function)) · `Map.merge` [idea via Map API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html)
-  - [ ] **Practice:** toMap with collision merge
+- [x] **Day 9 — toMap & merges**
+  - [x] **Learn:** [`Collectors.toMap`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Collectors.html#toMap(java.util.function.Function,java.util.function.Function)) · `Map.merge` [idea via Map API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html)
+  - [x] **Practice:** toMap with collision merge
     1. Build stream that produces duplicate keys on purpose.
     2. First `toMap` without merge — observe `IllegalStateException`.
     3. Fix: `toMap(keyFn, valFn, (a, b) -> a + "|" + b)` (or sum).
     4. **Done when:** Collision throws once, then merge path succeeds.
 
-- [ ] **Day 10 — flatMap**
-  - [ ] **Learn:** [`Stream.flatMap`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Stream.html#flatMap(java.util.function.Function)) · [Aggregate Operations](https://docs.oracle.com/javase/tutorial/collections/streams/index.html)
-  - [ ] **Practice:** Flatten list-of-lists
+- [x] **Day 10 — flatMap**
+  - [x] **Learn:** [`Stream.flatMap`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Stream.html#flatMap(java.util.function.Function)) · [Aggregate Operations](https://docs.oracle.com/javase/tutorial/collections/streams/index.html)
+  - [x] **Practice:** Flatten list-of-lists
     1. `List<List<String>> nested = List.of(List.of("a","b"), List.of("c"));`
     2. `nested.stream().flatMap(List::stream).collect(toList())` → `[a,b,c]`.
     3. Optional: `orders.stream().flatMap(o -> o.getLines().stream())`.
     4. **Done when:** Flat list equals concatenation of inners.
 
-- [ ] **Day 11 — Optional**
-  - [ ] **Learn:** `Optional` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html) · [dev.java — Learn (modern Java)](https://dev.java/learn/)
-  - [ ] **Practice:** Service returns Optional; no naked get()
+- [x] **Day 11 — Optional**
+  - [x] **Learn:** `Optional` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html) · [dev.java — Learn (modern Java)](https://dev.java/learn/)
+  - [x] **Practice:** Service returns Optional; no naked get()
     1. `Optional<User> findById(String id)` returning `Optional.of` / `empty`.
     2. Caller uses `map`, `flatMap`, `orElse`, `orElseThrow` — never bare `get()`.
     3. Grep/self-check: no `.get()` without isPresent guard (prefer orElseThrow).
     4. **Done when:** Missing id path is safe; present path prints user.
 
-- [ ] **Day 12 — java.time basics**
-  - [ ] **Learn:** [Date-Time trail](https://docs.oracle.com/javase/tutorial/datetime/index.html) · `LocalDate` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html)
-  - [ ] **Practice:** LocalDate / LocalDateTime create & compare
+- [x] **Day 12 — java.time basics**
+  - [x] **Learn:** [Date-Time trail](https://docs.oracle.com/javase/tutorial/datetime/index.html) · `LocalDate` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html)
+  - [x] **Practice:** LocalDate / LocalDateTime create & compare
     1. `LocalDate.of(2026, 10, 22)`, `LocalDate.now()`, `plusDays(7)`, `minusMonths(1)`.
     2. Compare with `isBefore` / `isAfter` / `ChronoUnit.DAYS.between`.
     3. `LocalDateTime.now()` plus 2 hours; print.
     4. **Done when:** Plus/minus and comparison prints match calendar expectations.
 
-- [ ] **Day 13 — Zones, Instant, formatting**
-  - [ ] **Learn:** [Time Zone and Offset](https://docs.oracle.com/javase/tutorial/datetime/iso/timezones.html) · `Instant` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Instant.html) · `DateTimeFormatter` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/format/DateTimeFormatter.html)
-  - [ ] **Practice:** Instant, zones, format/parse
+- [x] **Day 13 — Zones, Instant, formatting**
+  - [x] **Learn:** [Time Zone and Offset](https://docs.oracle.com/javase/tutorial/datetime/iso/timezones.html) · `Instant` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Instant.html) · `DateTimeFormatter` [API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/format/DateTimeFormatter.html)
+  - [x] **Practice:** Instant, zones, format/parse
     1. `Instant.now()`; convert to `ZonedDateTime` in `ZoneId.of("Asia/Kolkata")` and `"UTC"`.
     2. Format with `DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")`.
     3. Parse a date string back to `LocalDate`.
     4. **Done when:** Two zones print different offsets/times and parse round-trips.
 
-- [ ] **Day 14 — Refactor dates in a project**
-  - [ ] **Learn:** Re-skim [Date-Time trail](https://docs.oracle.com/javase/tutorial/datetime/index.html)
-  - [ ] **Practice:** Replace date strings with LocalDate
+- [x] **Day 14 — Refactor dates in a project**
+  - [x] **Learn:** Re-skim [Date-Time trail](https://docs.oracle.com/javase/tutorial/datetime/index.html)
+  - [x] **Practice:** Replace date strings with LocalDate
     1. Pick a prior project that stores dates as `String` (or add dueDate string temporarily).
     2. Change field type to `LocalDate`; update constructors/parsers.
     3. Format for display with a formatter; keep parsing in one place.
