@@ -190,18 +190,18 @@ This topic upgrades your Phase 1 library project from imperative loops to clear,
 
 ### Week 3 — Parallel streams & project upgrade (Days 15–21)
 
-- [ ] **Day 15 — Parallel stream micro-demo**
-  - [ ] **Learn:** [Parallelism](https://docs.oracle.com/javase/tutorial/collections/streams/parallelism.html) · [`BaseStream.parallel`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/BaseStream.html#parallel())
-  - [ ] **Practice:** Time sequential vs parallel map
+- [x] **Day 15 — Parallel stream micro-demo**
+  - [x] **Learn:** [Parallelism](https://docs.oracle.com/javase/tutorial/collections/streams/parallelism.html) · [`BaseStream.parallel`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/BaseStream.html#parallel())
+  - [x] **Practice:** Time sequential vs parallel map
     1. Create large `List<Integer>` (e.g. 5–10 million) or `IntStream.range`.
     2. CPU-ish map (e.g. compute something non-trivial per element).
     3. Time sequential vs `.parallel()` with `System.nanoTime`.
     4. Record both times in notes.
     5. **Done when:** Both complete and timings are written (parallel may or may not win).
 
-- [ ] **Day 16 — When parallel is wrong**
-  - [ ] **Learn:** [Parallelism (side effects / ordering)](https://docs.oracle.com/javase/tutorial/collections/streams/parallelism.html) · [Interference](https://docs.oracle.com/javase/tutorial/collections/streams/parallelism.html#interference)
-  - [ ] **Practice:** Document anti-patterns
+- [x] **Day 16 — When parallel is wrong**
+  - [x] **Learn:** [Parallelism (side effects / ordering)](https://docs.oracle.com/javase/tutorial/collections/streams/parallelism.html) · [Interference](https://docs.oracle.com/javase/tutorial/collections/streams/parallelism.html#interference)
+  - [x] **Practice:** Document anti-patterns
     1. Note 1: tiny lists — parallel overhead dominates.
     2. Note 2: blocking I/O inside parallel stream — bad.
     3. Note 3: mutating shared `ArrayList` from parallel forEach — race.
