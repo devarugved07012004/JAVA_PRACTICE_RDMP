@@ -1,0 +1,123 @@
+=== DAY 01: POSTGRESQL PRACTICAL ===
+1. Server version
+                          version                           
+------------------------------------------------------------
+ PostgreSQL 15.6, compiled by Visual C++ build 1937, 64-bit
+(1 row)
+
+2. Current database and role
+ database_name | database_user 
+---------------+---------------
+ learn_sql     | postgres
+(1 row)
+
+3. Connection information
+You are connected to database "learn_sql" as user "postgres" on host "localhost" (address "127.0.0.1") at port "5432".
+4. List databases
+=== DAY 01: POSTGRESQL PRACTICAL ===
+1. Server version
+                          version                           
+------------------------------------------------------------
+ PostgreSQL 15.6, compiled by Visual C++ build 1937, 64-bit
+(1 row)
+
+2. Current database and role
+ database_name | database_user 
+---------------+---------------
+ learn_sql     | postgres
+(1 row)
+
+3. Connection information
+You are connected to database "learn_sql" as user "postgres" on host "localhost" (address "127.0.0.1") at port "5432".
+4. List databases
+                                                          List of databases
+     Name      |  Owner   | Encoding |      Collate       |       Ctype        | ICU Locale | Locale Provider |   Access privileges   
+---------------+----------+----------+--------------------+--------------------+------------+-----------------+-----------------------
+ day1_practice | postgres | UTF8     | English_India.1252 | English_India.1252 |            | libc            | 
+ learn_sql     | postgres | UTF8     | English_India.1252 | English_India.1252 |            | libc            | 
+ postgres      | postgres | UTF8     | English_India.1252 | English_India.1252 |            | libc            | 
+ template0     | postgres | UTF8     | English_India.1252 | English_India.1252 |            | libc            | =c/postgres          +
+               |          |          |                    |                    |            |                 | postgres=CTc/postgres
+ template1     | postgres | UTF8     | English_India.1252 | English_India.1252 |            | libc            | =c/postgres          +
+               |          |          |                    |                    |            |                 | postgres=CTc/postgres
+(5 rows)
+
+5. Tables in learn_sql (may be empty)
+ schemaname | tablename 
+------------+-----------
+(0 rows)
+
+6. Create a temporary practice database if needed
+7. Verify temporary database
+    datname    
+---------------
+ day1_practice
+(1 row)
+
+8. Connect to the temporary database
+You are now connected to database "day1_practice" as user "postgres".
+ connected_database 
+--------------------
+ day1_practice
+(1 row)
+
+9. Return to learn_sql
+You are now connected to database "learn_sql" as user "postgres".
+ connected_database 
+--------------------
+ learn_sql
+(1 row)
+
+10. Remove only the temporary database
+DROP DATABASE
+11. Confirm it was removed
+ remaining_day1_practice_databases 
+-----------------------------------
+                                 0
+(1 row)
+
+=== DAY 01 COMPLETE ===
+                                                        List of databases
+   Name    |  Owner   | Encoding |      Collate       |       Ctype        | ICU Locale | Locale Provider |   Access privileges   
+-----------+----------+----------+--------------------+--------------------+------------+-----------------+-----------------------
+ learn_sql | postgres | UTF8     | English_India.1252 | English_India.1252 |            | libc            | 
+ postgres  | postgres | UTF8     | English_India.1252 | English_India.1252 |            | libc            | 
+ template0 | postgres | UTF8     | English_India.1252 | English_India.1252 |            | libc            | =c/postgres          +
+           |          |          |                    |                    |            |                 | postgres=CTc/postgres
+ template1 | postgres | UTF8     | English_India.1252 | English_India.1252 |            | libc            | =c/postgres          +
+           |          |          |                    |                    |            |                 | postgres=CTc/postgres
+(4 rows)
+
+5. Tables in learn_sql (may be empty)
+psql:C:/Users/RugvedDeva/work/PLAN/practice/psql/daywise/day01/day01.sql:66: error: Did not find any relations.
+6. Create a temporary practice database if needed
+CREATE DATABASE
+7. Verify temporary database
+    datname    
+---------------
+ day1_practice
+(1 row)
+
+8. Connect to the temporary database
+You are now connected to database "day1_practice" as user "postgres".
+ connected_database 
+--------------------
+ day1_practice
+(1 row)
+
+9. Return to learn_sql
+You are now connected to database "learn_sql" as user "postgres".
+ connected_database 
+--------------------
+ learn_sql
+(1 row)
+
+10. Remove only the temporary database
+DROP DATABASE
+11. Confirm it was removed
+ remaining_day1_practice_databases 
+-----------------------------------
+                                 0
+(1 row)
+
+=== DAY 01 COMPLETE ===

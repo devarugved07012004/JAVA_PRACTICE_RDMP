@@ -90,9 +90,9 @@ psql -U postgres -c "SELECT version();"
 
 ### Week 1 — Platform, DDL, CRUD (Days 1–7)
 
-- [ ] **Day 1 — Install Postgres & connect**
-  - [ ] **Learn:** [Download PostgreSQL](https://www.postgresql.org/download/) · [psql](https://www.postgresql.org/docs/current/app-psql.html) · [Managing databases](https://www.postgresql.org/docs/current/managing-databases.html)
-  - [ ] **Practice:** Install Postgres and create `learn_sql`
+- [x] **Day 1 — Install Postgres & connect**
+  - [x] **Learn:** [Download PostgreSQL](https://www.postgresql.org/download/) · [psql](https://www.postgresql.org/docs/current/app-psql.html) · [Managing databases](https://www.postgresql.org/docs/current/managing-databases.html)
+  - [x] **Practice:** Install Postgres and create `learn_sql`
     1. Install PostgreSQL 15+ (installer or Docker `postgres:16`). Note the `postgres` user password you set.
     2. Open a new terminal. Run `psql --version`. Then: `psql -U postgres -c "SELECT version();"` (enter password when prompted).
     3. Create the practice DB: `CREATE DATABASE learn_sql;` (from `psql -U postgres`), then `\c learn_sql`.
@@ -100,9 +100,9 @@ psql -U postgres -c "SELECT version();"
     5. In notes, write your connection string shape: host `localhost`, port `5432`, db `learn_sql`, user, and where the password lives (not in Git).
     6. **Done when:** `SELECT version();` runs inside `learn_sql` and your notes list host/port/db/user.
 
-- [ ] **Day 2 — Relational concepts & ER sketch**
-  - [ ] **Learn:** [Concepts (tutorial)](https://www.postgresql.org/docs/current/tutorial-concepts.html) · [Constraints overview](https://www.postgresql.org/docs/current/ddl-constraints.html)
-  - [ ] **Practice:** Define relational terms and sketch students/courses
+- [x] **Day 2 — Relational concepts & ER sketch**
+  - [x] **Learn:** [Concepts (tutorial)](https://www.postgresql.org/docs/current/tutorial-concepts.html) · [Constraints overview](https://www.postgresql.org/docs/current/ddl-constraints.html)
+  - [x] **Practice:** Define relational terms and sketch students/courses
     1. In notes, write one sentence each for: table, row, column, primary key, foreign key.
     2. Sketch an ER diagram on paper/whiteboard: `students`, `courses`, and a many-to-many link via `enrollments`.
     3. Label 1:N vs N:M on the sketch; mark which side gets the FK for a 1:N.
@@ -114,13 +114,13 @@ psql -U postgres -c "SELECT version();"
   - [ ] **Practice:** Create `students` and `courses` tables
     1. `\c learn_sql`. Run:
        ```sql
-       CREATE TABLE students (
-         id         BIGSERIAL PRIMARY KEY,
-         first_name VARCHAR(100) NOT NULL,
-         last_name  VARCHAR(100) NOT NULL,
-         email      VARCHAR(255) NOT NULL,
-         created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-       );
+          CREATE TABLE students (
+            id         BIGSERIAL PRIMARY KEY,
+            first_name VARCHAR(100) NOT NULL,
+            last_name  VARCHAR(100) NOT NULL,
+            email      VARCHAR(255) NOT NULL,
+            created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+          );
        ```
     2. Create `courses` with `id BIGSERIAL PK`, `code VARCHAR(20)`, `title VARCHAR(200)`, `credits INT`, `capacity INT`.
     3. Verify with `\dt` and `\d students`.
@@ -172,14 +172,14 @@ psql -U postgres -c "SELECT version();"
   - [ ] **Practice:** Create `enrollments` with FKs and uniqueness
     1. Run:
        ```sql
-       CREATE TABLE enrollments (
-         id          BIGSERIAL PRIMARY KEY,
-         student_id  BIGINT NOT NULL REFERENCES students(id),
-         course_id   BIGINT NOT NULL REFERENCES courses(id),
-         enrolled_on DATE NOT NULL DEFAULT CURRENT_DATE,
-         grade       NUMERIC(5,2),
-         UNIQUE (student_id, course_id)
-       );
+          CREATE TABLE enrollments (
+            id          BIGSERIAL PRIMARY KEY,
+            student_id  BIGINT NOT NULL REFERENCES students(id),
+            course_id   BIGINT NOT NULL REFERENCES courses(id),
+            enrolled_on DATE NOT NULL DEFAULT CURRENT_DATE,
+            grade       NUMERIC(5,2),
+            UNIQUE (student_id, course_id)
+          );
        ```
     2. Insert ≥8 enrollments linking real student/course ids.
     3. Try inserting a fake `student_id` — confirm FK error. Try duplicate pair — confirm unique error.
@@ -191,10 +191,10 @@ psql -U postgres -c "SELECT version();"
   - [ ] **Practice:** Students↔courses via INNER JOIN
     1. Run:
        ```sql
-       SELECT s.first_name, s.last_name, c.title, e.enrolled_on
-       FROM enrollments e
-       INNER JOIN students s ON s.id = e.student_id
-       INNER JOIN courses c ON c.id = e.course_id;
+          SELECT s.first_name, s.last_name, c.title, e.enrolled_on
+          FROM enrollments e
+          INNER JOIN students s ON s.id = e.student_id
+          INNER JOIN courses c ON c.id = e.course_id;
        ```
     2. Write a second query: course title + `COUNT(*)` of students using `INNER JOIN` + `GROUP BY`.
     3. Save both to `queries/05_inner_join.sql`.
@@ -207,9 +207,9 @@ psql -U postgres -c "SELECT version();"
     1. Ensure at least one course has zero enrollments (insert a course with no enrollments if needed).
     2. Run: courses with no students —
        ```sql
-       SELECT c.title FROM courses c
-       LEFT JOIN enrollments e ON e.course_id = c.id
-       WHERE e.id IS NULL;
+          SELECT c.title FROM courses c
+          LEFT JOIN enrollments e ON e.course_id = c.id
+          WHERE e.id IS NULL;
        ```
     3. Mirror for students with no courses (`LEFT JOIN` enrollments on `student_id`, `WHERE e.id IS NULL`).
     4. Compare row counts of INNER vs LEFT for the same base tables; write the difference in notes.
@@ -230,11 +230,11 @@ psql -U postgres -c "SELECT version();"
   - [ ] **Practice:** Subquery filters for over-average and never-enrolled
     1. Students with more enrollments than average:
        ```sql
-       SELECT student_id, COUNT(*) AS cnt FROM enrollments
-       GROUP BY student_id
-       HAVING COUNT(*) > (SELECT AVG(c) FROM (
-         SELECT COUNT(*) AS c FROM enrollments GROUP BY student_id
-       ) t);
+          SELECT student_id, COUNT(*) AS cnt FROM enrollments
+          GROUP BY student_id
+          HAVING COUNT(*) > (SELECT AVG(c) FROM (
+            SELECT COUNT(*) AS c FROM enrollments GROUP BY student_id
+          ) t);
        ```
     2. Courses never enrolled: `WHERE id NOT IN (SELECT course_id FROM enrollments)` (or `NOT EXISTS`).
     3. Rewrite one of them as a join if you can; note which reads clearer.
@@ -312,10 +312,10 @@ psql -U postgres -c "SELECT version();"
   - [ ] **Practice:** Upsert a grade and rewrite a report as CTE
     1. Upsert:
        ```sql
-       INSERT INTO enrollments (student_id, course_id, grade)
-       VALUES (1, 1, 88)
-       ON CONFLICT (student_id, course_id)
-       DO UPDATE SET grade = EXCLUDED.grade;
+          INSERT INTO enrollments (student_id, course_id, grade)
+          VALUES (1, 1, 88)
+          ON CONFLICT (student_id, course_id)
+          DO UPDATE SET grade = EXCLUDED.grade;
        ```
     2. Run it twice; confirm still one row and grade updates.
     3. Rewrite a multi-step report (e.g. counts then filter) as `WITH course_counts AS (...) SELECT ...`.
@@ -365,10 +365,10 @@ psql -U postgres -c "SELECT version();"
   - [ ] **Practice:** Rank grades within each course
     1. Run:
        ```sql
-       SELECT e.course_id, s.last_name, e.grade,
-              RANK() OVER (PARTITION BY e.course_id ORDER BY e.grade DESC NULLS LAST) AS rnk
-       FROM enrollments e
-       JOIN students s ON s.id = e.student_id;
+          SELECT e.course_id, s.last_name, e.grade,
+                 RANK() OVER (PARTITION BY e.course_id ORDER BY e.grade DESC NULLS LAST) AS rnk
+          FROM enrollments e
+          JOIN students s ON s.id = e.student_id;
        ```
     2. Add `ROW_NUMBER()` in a second query and note how ties differ from `RANK()`.
     3. Filter to one course in an outer query / CTE where `rnk <= 3`.

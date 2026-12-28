@@ -1,0 +1,84 @@
+=== DAY 02: RELATIONAL CONCEPTS PRACTICAL ===
+This script only changes schema day02_practice inside learn_sql.
+DROP SCHEMA
+CREATE SCHEMA
+1. Create entities and their primary keys
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+2. Insert sample data
+INSERT 0 2
+INSERT 0 3
+INSERT 0 3
+INSERT 0 2
+INSERT 0 4
+3. Inspect tables and constraints
+                List of relations
+     Schema     |    Name     | Type  |  Owner   
+----------------+-------------+-------+----------
+ day02_practice | addresses   | table | postgres
+ day02_practice | customers   | table | postgres
+ day02_practice | order_items | table | postgres
+ day02_practice | orders      | table | postgres
+ day02_practice | products    | table | postgres
+(5 rows)
+
+            Table "day02_practice.order_items"
+    Column     |  Type   | Collation | Nullable | Default 
+---------------+---------+-----------+----------+---------
+ order_item_id | integer |           | not null | 
+ order_id      | integer |           | not null | 
+ product_id    | integer |           | not null | 
+ quantity      | integer |           | not null | 
+Indexes:
+    "order_items_pkey" PRIMARY KEY, btree (order_item_id)
+    "order_items_order_id_product_id_key" UNIQUE CONSTRAINT, btree (order_id, product_id)
+Check constraints:
+    "order_items_quantity_check" CHECK (quantity > 0)
+Foreign-key constraints:
+    "order_items_order_id_fkey" FOREIGN KEY (order_id) REFERENCES day02_practice.orders(order_id)
+    "order_items_product_id_fkey" FOREIGN KEY (product_id) REFERENCES day02_practice.products(product_id)
+
+4. Show one-to-many: customer to orders
+ customer_name | order_id 
+---------------+----------
+ Rugved        |      101
+ Rahul         |      102
+(2 rows)
+
+5. Show many-to-many through order_items
+ order_id | product_name | quantity 
+----------+--------------+----------
+      101 | Laptop       |        1
+      101 | Mouse        |        2
+      102 | Keyboard     |        1
+      102 | Mouse        |        1
+(4 rows)
+
+6. Show one-to-many: customer to addresses
+ customer_name |   city    
+---------------+-----------
+ Rahul         | Delhi
+ Rugved        | Hyderabad
+ Rugved        | Pune
+(3 rows)
+
+7. Demonstrate a foreign-key violation safely
+psql:C:/Users/RugvedDeva/work/PLAN/practice/psql/daywise/day02/day02.sql:123: NOTICE:  Expected FK violation: customer 999 does not exist
+DO
+8. Demonstrate a duplicate primary key safely
+psql:C:/Users/RugvedDeva/work/PLAN/practice/psql/daywise/day02/day02.sql:138: NOTICE:  Expected PK/unique violation: product 1 already exists
+DO
+9. Verify row counts
+   entity    | records 
+-------------+---------
+ customers   |       2
+ products    |       3
+ orders      |       2
+ order_items |       4
+ addresses   |       3
+(5 rows)
+
+=== DAY 02 COMPLETE ===
