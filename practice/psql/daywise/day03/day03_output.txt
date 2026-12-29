@@ -1,0 +1,61 @@
+=== DAY 03: DATA TYPES AND CREATE TABLE ===
+1. Verify current database
+ current_database 
+------------------
+ learn_sql
+(1 row)
+
+2. Create campus schema
+CREATE SCHEMA
+3. Create students table
+CREATE TABLE
+4. Create courses table
+CREATE TABLE
+5. List campus tables
+          List of relations
+ Schema |   Name   | Type  |  Owner   
+--------+----------+-------+----------
+ campus | courses  | table | postgres
+ campus | students | table | postgres
+(2 rows)
+
+6. Inspect students table
+                                          Table "campus.students"
+   Column   |           Type           | Collation | Nullable |                   Default                   
+------------+--------------------------+-----------+----------+---------------------------------------------
+ id         | bigint                   |           | not null | nextval('campus.students_id_seq'::regclass)
+ first_name | character varying(100)   |           | not null | 
+ last_name  | character varying(100)   |           | not null | 
+ email      | character varying(255)   |           | not null | 
+ created_at | timestamp with time zone |           | not null | now()
+Indexes:
+    "students_pkey" PRIMARY KEY, btree (id)
+
+7. Inspect courses table
+                                        Table "campus.courses"
+  Column  |          Type          | Collation | Nullable |                  Default                   
+----------+------------------------+-----------+----------+--------------------------------------------
+ id       | bigint                 |           | not null | nextval('campus.courses_id_seq'::regclass)
+ code     | character varying(20)  |           |          | 
+ title    | character varying(200) |           |          | 
+ credits  | integer                |           |          | 
+ capacity | integer                |           |          | 
+Indexes:
+    "courses_pkey" PRIMARY KEY, btree (id)
+
+8. Verify table columns
+ table_name | column_name |        data_type         | is_nullable |               column_default                
+------------+-------------+--------------------------+-------------+---------------------------------------------
+ courses    | id          | bigint                   | NO          | nextval('campus.courses_id_seq'::regclass)
+ courses    | code        | character varying        | YES         | 
+ courses    | title       | character varying        | YES         | 
+ courses    | credits     | integer                  | YES         | 
+ courses    | capacity    | integer                  | YES         | 
+ students   | id          | bigint                   | NO          | nextval('campus.students_id_seq'::regclass)
+ students   | first_name  | character varying        | NO          | 
+ students   | last_name   | character varying        | NO          | 
+ students   | email       | character varying        | NO          | 
+ students   | created_at  | timestamp with time zone | NO          | now()
+(10 rows)
+
+=== DAY 03 COMPLETE ===
