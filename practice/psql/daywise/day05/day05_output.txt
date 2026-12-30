@@ -1,0 +1,35 @@
+=== DAY 05: CRUD ===
+Reset sample rows only (do not affect table definitions)
+TRUNCATE TABLE
+INSERT 0 5
+INSERT 0 4
+READ: selected columns
+ id | first_name | last_name |       email        
+----+------------+-----------+--------------------
+  1 | Rugved     | Deva      | rugved@example.com
+  2 | Rahul      | Sharma    | rahul@example.com
+  3 | Priya      | Rao       | priya@example.com
+  4 | Amit       | Kumar     | amit@example.com
+  5 | Asha       | Patel     | asha@example.com
+(5 rows)
+
+UPDATE: safe WHERE
+UPDATE 1
+ id |         email          
+----+------------------------
+  1 | rugved.new@example.com
+(1 row)
+
+DELETE: safe WHERE
+DELETE 1
+ student_count 
+---------------
+             4
+(1 row)
+
+ course_count 
+--------------
+            4
+(1 row)
+
+=== DAY 05 COMPLETE ===

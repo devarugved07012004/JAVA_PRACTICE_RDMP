@@ -1,0 +1,66 @@
+=== DAY 04: CONSTRAINTS ===
+Inspect starting schema
+                                          Table "campus.students"
+   Column   |           Type           | Collation | Nullable |                   Default                   
+------------+--------------------------+-----------+----------+---------------------------------------------
+ id         | bigint                   |           | not null | nextval('campus.students_id_seq'::regclass)
+ first_name | character varying(100)   |           | not null | 
+ last_name  | character varying(100)   |           | not null | 
+ email      | character varying(255)   |           | not null | 
+ created_at | timestamp with time zone |           | not null | now()
+Indexes:
+    "students_pkey" PRIMARY KEY, btree (id)
+
+                                        Table "campus.courses"
+  Column  |          Type          | Collation | Nullable |                  Default                   
+----------+------------------------+-----------+----------+--------------------------------------------
+ id       | bigint                 |           | not null | nextval('campus.courses_id_seq'::regclass)
+ code     | character varying(20)  |           |          | 
+ title    | character varying(200) |           |          | 
+ credits  | integer                |           |          | 
+ capacity | integer                |           |          | 
+Indexes:
+    "courses_pkey" PRIMARY KEY, btree (id)
+
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+Demonstrate NOT NULL rejection without changing data
+psql:C:/Users/RugvedDeva/work/PLAN/practice/psql/daywise/day04/day04.sql:17: NOTICE:  EXPECTED: NOT NULL rejected
+DO
+Demonstrate CHECK rejection
+psql:C:/Users/RugvedDeva/work/PLAN/practice/psql/daywise/day04/day04.sql:24: NOTICE:  EXPECTED: CHECK rejected credits=0
+DO
+Demonstrate UNIQUE rejection within a rolled-back block
+psql:C:/Users/RugvedDeva/work/PLAN/practice/psql/daywise/day04/day04.sql:32: NOTICE:  EXPECTED: UNIQUE rejected duplicate email; demo inserts rolled back
+DO
+                                          Table "campus.students"
+   Column   |           Type           | Collation | Nullable |                   Default                   
+------------+--------------------------+-----------+----------+---------------------------------------------
+ id         | bigint                   |           | not null | nextval('campus.students_id_seq'::regclass)
+ first_name | character varying(100)   |           | not null | 
+ last_name  | character varying(100)   |           | not null | 
+ email      | character varying(255)   |           | not null | 
+ created_at | timestamp with time zone |           | not null | now()
+Indexes:
+    "students_pkey" PRIMARY KEY, btree (id)
+    "uq_students_email" UNIQUE CONSTRAINT, btree (email)
+
+                                        Table "campus.courses"
+  Column  |          Type          | Collation | Nullable |                  Default                   
+----------+------------------------+-----------+----------+--------------------------------------------
+ id       | bigint                 |           | not null | nextval('campus.courses_id_seq'::regclass)
+ code     | character varying(20)  |           | not null | 
+ title    | character varying(200) |           |          | 
+ credits  | integer                |           |          | 
+ capacity | integer                |           |          | 
+Indexes:
+    "courses_pkey" PRIMARY KEY, btree (id)
+    "uq_courses_code" UNIQUE CONSTRAINT, btree (code)
+Check constraints:
+    "chk_courses_capacity" CHECK (capacity > 0)
+    "chk_courses_credits" CHECK (credits > 0)
+
+=== DAY 04 COMPLETE ===

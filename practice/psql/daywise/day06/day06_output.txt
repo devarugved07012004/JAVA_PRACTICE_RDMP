@@ -1,0 +1,63 @@
+=== DAY 06: FILTERING AND SORTING ===
+WHERE + ILIKE
+ id | first_name |         email          
+----+------------+------------------------
+  1 | Rugved     | rugved.new@example.com
+  2 | Rahul      | rahul@example.com
+  3 | Priya      | priya@example.com
+  4 | Amit       | amit@example.com
+(4 rows)
+
+AND / OR (use parentheses)
+  code   |        title         | credits 
+---------+----------------------+---------
+ CS101   | Java Fundamentals    |       4
+ MATH201 | Discrete Mathematics |       5
+(2 rows)
+
+BETWEEN inclusive
+  code  |       title        | credits 
+--------+--------------------+---------
+ CS101  | Java Fundamentals  |       4
+ DB201  | SQL and PostgreSQL |       3
+ WEB101 | Web Development    |       3
+(3 rows)
+
+IN
+  code   |        title         
+---------+----------------------
+ CS101   | Java Fundamentals
+ MATH201 | Discrete Mathematics
+(2 rows)
+
+LIKE versus ILIKE
+ first_name 
+------------
+(0 rows)
+
+ first_name 
+------------
+ Rahul
+ Rugved
+(2 rows)
+
+IS NULL: optional course title (all current titles are filled)
+ code 
+------
+(0 rows)
+
+ORDER BY, LIMIT, OFFSET
+  code   |        title         | credits 
+---------+----------------------+---------
+ MATH201 | Discrete Mathematics |       5
+ CS101   | Java Fundamentals    |       4
+ DB201   | SQL and PostgreSQL   |       3
+(3 rows)
+
+Aggregate COUNT
+ matching_students 
+-------------------
+                 4
+(1 row)
+
+=== DAY 06 COMPLETE ===

@@ -109,36 +109,36 @@ psql -U postgres -c "SELECT version();"
     4. List candidate attributes (e.g. email, credits, enrolled_on, grade) next to each entity.
     5. **Done when:** Notes definitions + ER sketch exist and you can point to where the N:M junction goes.
 
-- [ ] **Day 3 — Data types & CREATE TABLE**
-  - [ ] **Learn:** [Data types](https://www.postgresql.org/docs/current/datatype.html) · [CREATE TABLE](https://www.postgresql.org/docs/current/sql-createtable.html)
-  - [ ] **Practice:** Create `students` and `courses` tables
+- [x] **Day 3 — Data types & CREATE TABLE**
+  - [x] **Learn:** [Data types](https://www.postgresql.org/docs/current/datatype.html) · [CREATE TABLE](https://www.postgresql.org/docs/current/sql-createtable.html)
+  - [x] **Practice:** Create `students` and `courses` tables
     1. `\c learn_sql`. Run:
        ```sql
-          CREATE TABLE students (
-            id         BIGSERIAL PRIMARY KEY,
-            first_name VARCHAR(100) NOT NULL,
-            last_name  VARCHAR(100) NOT NULL,
-            email      VARCHAR(255) NOT NULL,
-            created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-          );
+                         CREATE TABLE students (
+                           id         BIGSERIAL PRIMARY KEY,
+                           first_name VARCHAR(100) NOT NULL,
+                           last_name  VARCHAR(100) NOT NULL,
+                           email      VARCHAR(255) NOT NULL,
+                           created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+                         );
        ```
     2. Create `courses` with `id BIGSERIAL PK`, `code VARCHAR(20)`, `title VARCHAR(200)`, `credits INT`, `capacity INT`.
     3. Verify with `\dt` and `\d students`.
     4. Save both `CREATE TABLE` statements into `schema/01_schema.sql`.
     5. **Done when:** Both tables exist in `learn_sql` and the SQL is saved in `01_schema.sql`.
 
-- [ ] **Day 4 — Constraints**
-  - [ ] **Learn:** [Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html) · [ALTER TABLE](https://www.postgresql.org/docs/current/sql-altertable.html)
-  - [ ] **Practice:** Add constraints and force failures
+- [x] **Day 4 — Constraints**
+  - [x] **Learn:** [Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html) · [ALTER TABLE](https://www.postgresql.org/docs/current/sql-altertable.html)
+  - [x] **Practice:** Add constraints and force failures
     1. Run: `ALTER TABLE students ADD CONSTRAINT uq_students_email UNIQUE (email);`
     2. Run: `ALTER TABLE courses ADD CONSTRAINT chk_credits_positive CHECK (credits > 0);` and make `code` `NOT NULL` + `UNIQUE` if missing.
     3. Intentionally fail: insert a student with `NULL` first_name; insert duplicate email; insert course with `credits = 0`. Copy each error into notes.
     4. Update `01_schema.sql` so constraints are in the `CREATE TABLE` (not only ALTER).
     5. **Done when:** All three violation attempts fail with clear errors and schema file includes the constraints.
 
-- [ ] **Day 5 — INSERT / SELECT / UPDATE / DELETE**
-  - [ ] **Learn:** [INSERT](https://www.postgresql.org/docs/current/sql-insert.html) · [SELECT](https://www.postgresql.org/docs/current/sql-select.html) · [UPDATE](https://www.postgresql.org/docs/current/sql-update.html) · [DELETE](https://www.postgresql.org/docs/current/sql-delete.html)
-  - [ ] **Practice:** Full CRUD with safe WHERE clauses
+- [x] **Day 5 — INSERT / SELECT / UPDATE / DELETE**
+  - [x] **Learn:** [INSERT](https://www.postgresql.org/docs/current/sql-insert.html) · [SELECT](https://www.postgresql.org/docs/current/sql-select.html) · [UPDATE](https://www.postgresql.org/docs/current/sql-update.html) · [DELETE](https://www.postgresql.org/docs/current/sql-delete.html)
+  - [x] **Practice:** Full CRUD with safe WHERE clauses
     1. Insert 3 students with column lists; multi-row insert 2 more. Then insert 4 courses.
     2. Run `SELECT id, first_name, email FROM students ORDER BY last_name;` (no `SELECT *` in the saved query).
     3. `UPDATE students SET email = 'new@example.com' WHERE id = 1;` verify with `SELECT`.
@@ -146,9 +146,9 @@ psql -U postgres -c "SELECT version();"
     5. Save today’s DML into `seed/02_seed.sql` and `queries/03_crud.sql`.
     6. **Done when:** Counts match expectations and every UPDATE/DELETE used a `WHERE`.
 
-- [ ] **Day 6 — Filtering, sort, limit**
-  - [ ] **Learn:** [SELECT (WHERE / ORDER BY / LIMIT)](https://www.postgresql.org/docs/current/sql-select.html) · [Pattern matching](https://www.postgresql.org/docs/current/functions-matching.html)
-  - [ ] **Practice:** Filter drills on students and courses
+- [x] **Day 6 — Filtering, sort, limit**
+  - [x] **Learn:** [SELECT (WHERE / ORDER BY / LIMIT)](https://www.postgresql.org/docs/current/sql-select.html) · [Pattern matching](https://www.postgresql.org/docs/current/functions-matching.html)
+  - [x] **Practice:** Filter drills on students and courses
     1. `SELECT * FROM students WHERE email ILIKE '%@example.com';`
     2. `SELECT * FROM courses WHERE credits BETWEEN 3 AND 5;` and `WHERE code IN ('CS101','MATH201');` (adjust codes to yours).
     3. Insert one student with `email` temporarily nullable test column or leave a grade null later — practice `IS NULL` on a column you can null (or add optional `middle_name` and leave it null).
@@ -156,9 +156,9 @@ psql -U postgres -c "SELECT version();"
     5. Save queries to `queries/04_filters.sql`.
     6. **Done when:** All five filter styles run and you can explain `ILIKE` vs `LIKE`.
 
-- [ ] **Day 7 — Week review: schema scripts**
-  - [ ] **Learn:** [psql meta-commands](https://www.postgresql.org/docs/current/app-psql.html#APP-PSQL-META-COMMANDS) · [DROP TABLE](https://www.postgresql.org/docs/current/sql-droptable.html)
-  - [ ] **Practice:** Drop/recreate from clean scripts
+- [x] **Day 7 — Week review: schema scripts**
+  - [x] **Learn:** [psql meta-commands](https://www.postgresql.org/docs/current/app-psql.html#APP-PSQL-META-COMMANDS) · [DROP TABLE](https://www.postgresql.org/docs/current/sql-droptable.html)
+  - [x] **Practice:** Drop/recreate from clean scripts
     1. Finish clean `schema/01_schema.sql` (DROP IF EXISTS in reverse FK order, then CREATE).
     2. Finish `seed/02_seed.sql` with ≥5 students and ≥4 courses.
     3. From shell: `psql -U postgres -d learn_sql -f schema/01_schema.sql` then `-f seed/02_seed.sql`.
@@ -172,14 +172,14 @@ psql -U postgres -c "SELECT version();"
   - [ ] **Practice:** Create `enrollments` with FKs and uniqueness
     1. Run:
        ```sql
-          CREATE TABLE enrollments (
-            id          BIGSERIAL PRIMARY KEY,
-            student_id  BIGINT NOT NULL REFERENCES students(id),
-            course_id   BIGINT NOT NULL REFERENCES courses(id),
-            enrolled_on DATE NOT NULL DEFAULT CURRENT_DATE,
-            grade       NUMERIC(5,2),
-            UNIQUE (student_id, course_id)
-          );
+                         CREATE TABLE enrollments (
+                           id          BIGSERIAL PRIMARY KEY,
+                           student_id  BIGINT NOT NULL REFERENCES students(id),
+                           course_id   BIGINT NOT NULL REFERENCES courses(id),
+                           enrolled_on DATE NOT NULL DEFAULT CURRENT_DATE,
+                           grade       NUMERIC(5,2),
+                           UNIQUE (student_id, course_id)
+                         );
        ```
     2. Insert ≥8 enrollments linking real student/course ids.
     3. Try inserting a fake `student_id` — confirm FK error. Try duplicate pair — confirm unique error.
@@ -191,10 +191,10 @@ psql -U postgres -c "SELECT version();"
   - [ ] **Practice:** Students↔courses via INNER JOIN
     1. Run:
        ```sql
-          SELECT s.first_name, s.last_name, c.title, e.enrolled_on
-          FROM enrollments e
-          INNER JOIN students s ON s.id = e.student_id
-          INNER JOIN courses c ON c.id = e.course_id;
+                         SELECT s.first_name, s.last_name, c.title, e.enrolled_on
+                         FROM enrollments e
+                         INNER JOIN students s ON s.id = e.student_id
+                         INNER JOIN courses c ON c.id = e.course_id;
        ```
     2. Write a second query: course title + `COUNT(*)` of students using `INNER JOIN` + `GROUP BY`.
     3. Save both to `queries/05_inner_join.sql`.
@@ -207,9 +207,9 @@ psql -U postgres -c "SELECT version();"
     1. Ensure at least one course has zero enrollments (insert a course with no enrollments if needed).
     2. Run: courses with no students —
        ```sql
-          SELECT c.title FROM courses c
-          LEFT JOIN enrollments e ON e.course_id = c.id
-          WHERE e.id IS NULL;
+                         SELECT c.title FROM courses c
+                         LEFT JOIN enrollments e ON e.course_id = c.id
+                         WHERE e.id IS NULL;
        ```
     3. Mirror for students with no courses (`LEFT JOIN` enrollments on `student_id`, `WHERE e.id IS NULL`).
     4. Compare row counts of INNER vs LEFT for the same base tables; write the difference in notes.
@@ -230,11 +230,11 @@ psql -U postgres -c "SELECT version();"
   - [ ] **Practice:** Subquery filters for over-average and never-enrolled
     1. Students with more enrollments than average:
        ```sql
-          SELECT student_id, COUNT(*) AS cnt FROM enrollments
-          GROUP BY student_id
-          HAVING COUNT(*) > (SELECT AVG(c) FROM (
-            SELECT COUNT(*) AS c FROM enrollments GROUP BY student_id
-          ) t);
+                         SELECT student_id, COUNT(*) AS cnt FROM enrollments
+                         GROUP BY student_id
+                         HAVING COUNT(*) > (SELECT AVG(c) FROM (
+                           SELECT COUNT(*) AS c FROM enrollments GROUP BY student_id
+                         ) t);
        ```
     2. Courses never enrolled: `WHERE id NOT IN (SELECT course_id FROM enrollments)` (or `NOT EXISTS`).
     3. Rewrite one of them as a join if you can; note which reads clearer.
@@ -312,10 +312,10 @@ psql -U postgres -c "SELECT version();"
   - [ ] **Practice:** Upsert a grade and rewrite a report as CTE
     1. Upsert:
        ```sql
-          INSERT INTO enrollments (student_id, course_id, grade)
-          VALUES (1, 1, 88)
-          ON CONFLICT (student_id, course_id)
-          DO UPDATE SET grade = EXCLUDED.grade;
+                         INSERT INTO enrollments (student_id, course_id, grade)
+                         VALUES (1, 1, 88)
+                         ON CONFLICT (student_id, course_id)
+                         DO UPDATE SET grade = EXCLUDED.grade;
        ```
     2. Run it twice; confirm still one row and grade updates.
     3. Rewrite a multi-step report (e.g. counts then filter) as `WITH course_counts AS (...) SELECT ...`.
@@ -365,10 +365,10 @@ psql -U postgres -c "SELECT version();"
   - [ ] **Practice:** Rank grades within each course
     1. Run:
        ```sql
-          SELECT e.course_id, s.last_name, e.grade,
-                 RANK() OVER (PARTITION BY e.course_id ORDER BY e.grade DESC NULLS LAST) AS rnk
-          FROM enrollments e
-          JOIN students s ON s.id = e.student_id;
+                         SELECT e.course_id, s.last_name, e.grade,
+                                RANK() OVER (PARTITION BY e.course_id ORDER BY e.grade DESC NULLS LAST) AS rnk
+                         FROM enrollments e
+                         JOIN students s ON s.id = e.student_id;
        ```
     2. Add `ROW_NUMBER()` in a second query and note how ties differ from `RANK()`.
     3. Filter to one course in an outer query / CTE where `rnk <= 3`.

@@ -1,0 +1,55 @@
+=== DAY 07: REBUILD AND REVIEW ===
+WARNING: rebuild deletes rows in campus.students and campus.courses
+DROP TABLE
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 5
+INSERT 0 4
+Final counts
+ students 
+----------
+        5
+(1 row)
+
+ courses 
+---------
+       4
+(1 row)
+
+Review query
+  code   |        title         | credits 
+---------+----------------------+---------
+ MATH201 | Discrete Mathematics |       5
+ CS101   | Java Fundamentals    |       4
+ DB201   | SQL and PostgreSQL   |       3
+(3 rows)
+
+                                          Table "campus.students"
+   Column   |           Type           | Collation | Nullable |                   Default                   
+------------+--------------------------+-----------+----------+---------------------------------------------
+ id         | bigint                   |           | not null | nextval('campus.students_id_seq'::regclass)
+ first_name | character varying(100)   |           | not null | 
+ last_name  | character varying(100)   |           | not null | 
+ email      | character varying(255)   |           | not null | 
+ created_at | timestamp with time zone |           | not null | now()
+Indexes:
+    "students_pkey" PRIMARY KEY, btree (id)
+    "uq_students_email" UNIQUE CONSTRAINT, btree (email)
+
+                                        Table "campus.courses"
+  Column  |          Type          | Collation | Nullable |                  Default                   
+----------+------------------------+-----------+----------+--------------------------------------------
+ id       | bigint                 |           | not null | nextval('campus.courses_id_seq'::regclass)
+ code     | character varying(20)  |           | not null | 
+ title    | character varying(200) |           |          | 
+ credits  | integer                |           |          | 
+ capacity | integer                |           |          | 
+Indexes:
+    "courses_pkey" PRIMARY KEY, btree (id)
+    "uq_courses_code" UNIQUE CONSTRAINT, btree (code)
+Check constraints:
+    "chk_courses_capacity" CHECK (capacity > 0)
+    "chk_courses_credits" CHECK (credits > 0)
+
+=== DAY 07 COMPLETE ===
