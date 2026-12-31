@@ -1,0 +1,26 @@
+=== DAY 14: NORMALIZATION ===
+CREATE SCHEMA
+psql:C:/Users/RugvedDeva/work/PLAN/practice/psql/daywise/day14/day14.sql:4: NOTICE:  table "enrollments" does not exist, skipping
+DROP TABLE
+psql:C:/Users/RugvedDeva/work/PLAN/practice/psql/daywise/day14/day14.sql:5: NOTICE:  table "courses" does not exist, skipping
+DROP TABLE
+psql:C:/Users/RugvedDeva/work/PLAN/practice/psql/daywise/day14/day14.sql:6: NOTICE:  table "instructors" does not exist, skipping
+DROP TABLE
+psql:C:/Users/RugvedDeva/work/PLAN/practice/psql/daywise/day14/day14.sql:7: NOTICE:  table "students" does not exist, skipping
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 2
+INSERT 0 2
+INSERT 0 2
+INSERT 0 3
+ student_name |   student_email    | course_title | instructor_name |     instructor_email      | grade 
+--------------+--------------------+--------------+-----------------+---------------------------+-------
+ Rugved       | rugved@example.com | Java         | Rahul           | rahul.teacher@example.com | 90.00
+ Rugved       | rugved@example.com | SQL          | Amit            | amit.teacher@example.com  | 85.00
+ Priya        | priya@example.com  | Java         | Rahul           | rahul.teacher@example.com | 95.00
+(3 rows)
+
+=== DAY 14 COMPLETE ===

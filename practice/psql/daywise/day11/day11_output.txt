@@ -1,0 +1,22 @@
+=== DAY 11: AGGREGATES ===
+ all_rows | graded_rows |    average_grade    | minimum_grade | maximum_grade | total_grades 
+----------+-------------+---------------------+---------------+---------------+--------------
+        8 |           6 | 84.8333333333333333 |         76.00 |         92.00 |       509.00
+(1 row)
+
+        title         | enrollments |      avg_grade      
+----------------------+-------------+---------------------
+ Java Fundamentals    |           3 | 84.0000000000000000
+ SQL and PostgreSQL   |           3 | 88.5000000000000000
+ Discrete Mathematics |           2 | 82.0000000000000000
+ Web Development      |           0 |                    
+(4 rows)
+
+ course_id | enrollments 
+-----------+-------------
+         1 |           3
+         2 |           3
+         3 |           2
+(3 rows)
+
+=== DAY 11 COMPLETE ===

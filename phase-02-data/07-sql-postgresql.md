@@ -114,13 +114,13 @@ psql -U postgres -c "SELECT version();"
   - [x] **Practice:** Create `students` and `courses` tables
     1. `\c learn_sql`. Run:
        ```sql
-                         CREATE TABLE students (
-                           id         BIGSERIAL PRIMARY KEY,
-                           first_name VARCHAR(100) NOT NULL,
-                           last_name  VARCHAR(100) NOT NULL,
-                           email      VARCHAR(255) NOT NULL,
-                           created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-                         );
+                                CREATE TABLE students (
+                                  id         BIGSERIAL PRIMARY KEY,
+                                  first_name VARCHAR(100) NOT NULL,
+                                  last_name  VARCHAR(100) NOT NULL,
+                                  email      VARCHAR(255) NOT NULL,
+                                  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+                                );
        ```
     2. Create `courses` with `id BIGSERIAL PK`, `code VARCHAR(20)`, `title VARCHAR(200)`, `credits INT`, `capacity INT`.
     3. Verify with `\dt` and `\d students`.
@@ -167,57 +167,57 @@ psql -U postgres -c "SELECT version();"
 
 ### Week 2 — Joins, aggregates, design (Days 8–14)
 
-- [ ] **Day 8 — Junction table enrollments**
-  - [ ] **Learn:** [Foreign keys](https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-FK) · [CREATE TABLE](https://www.postgresql.org/docs/current/sql-createtable.html)
-  - [ ] **Practice:** Create `enrollments` with FKs and uniqueness
+- [x] **Day 8 — Junction table enrollments**
+  - [x] **Learn:** [Foreign keys](https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-FK) · [CREATE TABLE](https://www.postgresql.org/docs/current/sql-createtable.html)
+  - [x] **Practice:** Create `enrollments` with FKs and uniqueness
     1. Run:
        ```sql
-                         CREATE TABLE enrollments (
-                           id          BIGSERIAL PRIMARY KEY,
-                           student_id  BIGINT NOT NULL REFERENCES students(id),
-                           course_id   BIGINT NOT NULL REFERENCES courses(id),
-                           enrolled_on DATE NOT NULL DEFAULT CURRENT_DATE,
-                           grade       NUMERIC(5,2),
-                           UNIQUE (student_id, course_id)
-                         );
+                                CREATE TABLE enrollments (
+                                  id          BIGSERIAL PRIMARY KEY,
+                                  student_id  BIGINT NOT NULL REFERENCES students(id),
+                                  course_id   BIGINT NOT NULL REFERENCES courses(id),
+                                  enrolled_on DATE NOT NULL DEFAULT CURRENT_DATE,
+                                  grade       NUMERIC(5,2),
+                                  UNIQUE (student_id, course_id)
+                                );
        ```
     2. Insert ≥8 enrollments linking real student/course ids.
     3. Try inserting a fake `student_id` — confirm FK error. Try duplicate pair — confirm unique error.
     4. Append DDL + seed to `01_schema.sql` / `02_seed.sql`.
     5. **Done when:** Enrollments exist, both bad inserts fail, scripts updated.
 
-- [ ] **Day 9 — INNER JOIN**
-  - [ ] **Learn:** [Joins](https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN) · [SELECT FROM](https://www.postgresql.org/docs/current/sql-select.html)
-  - [ ] **Practice:** Students↔courses via INNER JOIN
+- [x] **Day 9 — INNER JOIN**
+  - [x] **Learn:** [Joins](https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN) · [SELECT FROM](https://www.postgresql.org/docs/current/sql-select.html)
+  - [x] **Practice:** Students↔courses via INNER JOIN
     1. Run:
        ```sql
-                         SELECT s.first_name, s.last_name, c.title, e.enrolled_on
-                         FROM enrollments e
-                         INNER JOIN students s ON s.id = e.student_id
-                         INNER JOIN courses c ON c.id = e.course_id;
+                                SELECT s.first_name, s.last_name, c.title, e.enrolled_on
+                                FROM enrollments e
+                                INNER JOIN students s ON s.id = e.student_id
+                                INNER JOIN courses c ON c.id = e.course_id;
        ```
     2. Write a second query: course title + `COUNT(*)` of students using `INNER JOIN` + `GROUP BY`.
     3. Save both to `queries/05_inner_join.sql`.
     4. In notes, one sentence: when a student with no enrollments appears (answer: never, with INNER).
     5. **Done when:** Both queries return rows and the note explains missing unmatched rows.
 
-- [ ] **Day 10 — LEFT JOIN**
-  - [ ] **Learn:** [Joins (LEFT / OUTER)](https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN)
-  - [ ] **Practice:** Find unmatched courses and students
+- [x] **Day 10 — LEFT JOIN**
+  - [x] **Learn:** [Joins (LEFT / OUTER)](https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN)
+  - [x] **Practice:** Find unmatched courses and students
     1. Ensure at least one course has zero enrollments (insert a course with no enrollments if needed).
     2. Run: courses with no students —
        ```sql
-                         SELECT c.title FROM courses c
-                         LEFT JOIN enrollments e ON e.course_id = c.id
-                         WHERE e.id IS NULL;
+                                SELECT c.title FROM courses c
+                                LEFT JOIN enrollments e ON e.course_id = c.id
+                                WHERE e.id IS NULL;
        ```
     3. Mirror for students with no courses (`LEFT JOIN` enrollments on `student_id`, `WHERE e.id IS NULL`).
     4. Compare row counts of INNER vs LEFT for the same base tables; write the difference in notes.
     5. **Done when:** Both “zero match” queries return the expected empty-side rows.
 
-- [ ] **Day 11 — Aggregates & HAVING**
-  - [ ] **Learn:** [Aggregate functions (tutorial)](https://www.postgresql.org/docs/current/tutorial-agg.html) · [Aggregate functions](https://www.postgresql.org/docs/current/functions-aggregate.html)
-  - [ ] **Practice:** GROUP BY and HAVING on enrollments
+- [x] **Day 11 — Aggregates & HAVING**
+  - [x] **Learn:** [Aggregate functions (tutorial)](https://www.postgresql.org/docs/current/tutorial-agg.html) · [Aggregate functions](https://www.postgresql.org/docs/current/functions-aggregate.html)
+  - [x] **Practice:** GROUP BY and HAVING on enrollments
     1. `SELECT course_id, COUNT(*) FROM enrollments GROUP BY course_id;`
     2. Add `HAVING COUNT(*) >= 2` (adjust N to your seed).
     3. `SELECT course_id, AVG(grade) FROM enrollments WHERE grade IS NOT NULL GROUP BY course_id;`
@@ -225,34 +225,34 @@ psql -U postgres -c "SELECT version();"
     5. Save to `queries/06_aggregates.sql`.
     6. **Done when:** HAVING filters groups and AVG ignores null grades correctly.
 
-- [ ] **Day 12 — Subqueries**
-  - [ ] **Learn:** [Subqueries](https://www.postgresql.org/docs/current/functions-subquery.html) · [SELECT](https://www.postgresql.org/docs/current/sql-select.html)
-  - [ ] **Practice:** Subquery filters for over-average and never-enrolled
+- [x] **Day 12 — Subqueries**
+  - [x] **Learn:** [Subqueries](https://www.postgresql.org/docs/current/functions-subquery.html) · [SELECT](https://www.postgresql.org/docs/current/sql-select.html)
+  - [x] **Practice:** Subquery filters for over-average and never-enrolled
     1. Students with more enrollments than average:
        ```sql
-                         SELECT student_id, COUNT(*) AS cnt FROM enrollments
-                         GROUP BY student_id
-                         HAVING COUNT(*) > (SELECT AVG(c) FROM (
-                           SELECT COUNT(*) AS c FROM enrollments GROUP BY student_id
-                         ) t);
+                                SELECT student_id, COUNT(*) AS cnt FROM enrollments
+                                GROUP BY student_id
+                                HAVING COUNT(*) > (SELECT AVG(c) FROM (
+                                  SELECT COUNT(*) AS c FROM enrollments GROUP BY student_id
+                                ) t);
        ```
     2. Courses never enrolled: `WHERE id NOT IN (SELECT course_id FROM enrollments)` (or `NOT EXISTS`).
     3. Rewrite one of them as a join if you can; note which reads clearer.
     4. Save to `queries/07_subqueries.sql`.
     5. **Done when:** Both queries run and you can explain the subquery in one sentence each.
 
-- [ ] **Day 13 — Set operations**
-  - [ ] **Learn:** [UNION / INTERSECT / EXCEPT](https://www.postgresql.org/docs/current/queries-union.html)
-  - [ ] **Practice:** UNION vs UNION ALL with student lists
+- [x] **Day 13 — Set operations**
+  - [x] **Learn:** [UNION / INTERSECT / EXCEPT](https://www.postgresql.org/docs/current/queries-union.html)
+  - [x] **Practice:** UNION vs UNION ALL with student lists
     1. Create a temp demo: `CREATE TABLE archived_students AS SELECT * FROM students WHERE false;` insert 2 rows (one email overlapping an active student if possible).
     2. `SELECT email FROM students UNION SELECT email FROM archived_students;` note distinct count.
     3. Same with `UNION ALL`; compare row counts.
     4. Try `INTERSECT` and `EXCEPT` on the email columns; write results in notes.
     5. **Done when:** Notes show UNION vs UNION ALL counts and at least one INTERSECT/EXCEPT result.
 
-- [ ] **Day 14 — Normalize to 3NF**
-  - [ ] **Learn:** [Table basics](https://www.postgresql.org/docs/current/ddl-basics.html) · [Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html)
-  - [ ] **Practice:** Schema design task A — normalize the flat spreadsheet
+- [x] **Day 14 — Normalize to 3NF**
+  - [x] **Learn:** [Table basics](https://www.postgresql.org/docs/current/ddl-basics.html) · [Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html)
+  - [x] **Practice:** Schema design task A — normalize the flat spreadsheet
     1. Open §5 task A. Copy the flat columns into notes.
     2. Design 3NF tables: `students`, `instructors`, `courses`, `enrollments` (adjust names as needed).
     3. Write `CREATE TABLE` + small seed in `schema/14_normalize.sql`.
@@ -312,10 +312,10 @@ psql -U postgres -c "SELECT version();"
   - [ ] **Practice:** Upsert a grade and rewrite a report as CTE
     1. Upsert:
        ```sql
-                         INSERT INTO enrollments (student_id, course_id, grade)
-                         VALUES (1, 1, 88)
-                         ON CONFLICT (student_id, course_id)
-                         DO UPDATE SET grade = EXCLUDED.grade;
+                                INSERT INTO enrollments (student_id, course_id, grade)
+                                VALUES (1, 1, 88)
+                                ON CONFLICT (student_id, course_id)
+                                DO UPDATE SET grade = EXCLUDED.grade;
        ```
     2. Run it twice; confirm still one row and grade updates.
     3. Rewrite a multi-step report (e.g. counts then filter) as `WITH course_counts AS (...) SELECT ...`.
@@ -365,10 +365,10 @@ psql -U postgres -c "SELECT version();"
   - [ ] **Practice:** Rank grades within each course
     1. Run:
        ```sql
-                         SELECT e.course_id, s.last_name, e.grade,
-                                RANK() OVER (PARTITION BY e.course_id ORDER BY e.grade DESC NULLS LAST) AS rnk
-                         FROM enrollments e
-                         JOIN students s ON s.id = e.student_id;
+                                SELECT e.course_id, s.last_name, e.grade,
+                                       RANK() OVER (PARTITION BY e.course_id ORDER BY e.grade DESC NULLS LAST) AS rnk
+                                FROM enrollments e
+                                JOIN students s ON s.id = e.student_id;
        ```
     2. Add `ROW_NUMBER()` in a second query and note how ties differ from `RANK()`.
     3. Filter to one course in an outer query / CTE where `rnk <= 3`.

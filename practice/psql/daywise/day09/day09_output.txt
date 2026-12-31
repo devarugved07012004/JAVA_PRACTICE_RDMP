@@ -1,0 +1,21 @@
+=== DAY 09: INNER JOIN ===
+ first_name | last_name |        title         | enrolled_on | grade 
+------------+-----------+----------------------+-------------+-------
+ Rugved     | Deva      | Java Fundamentals    | 2026-12-31  | 90.00
+ Rugved     | Deva      | SQL and PostgreSQL   | 2026-12-31  | 85.00
+ Rahul      | Sharma    | Java Fundamentals    | 2026-12-31  | 78.00
+ Rahul      | Sharma    | SQL and PostgreSQL   | 2026-12-31  |      
+ Priya      | Rao       | SQL and PostgreSQL   | 2026-12-31  | 92.00
+ Priya      | Rao       | Discrete Mathematics | 2026-12-31  | 88.00
+ Amit       | Kumar     | Java Fundamentals    | 2026-12-31  |      
+ Amit       | Kumar     | Discrete Mathematics | 2026-12-31  | 76.00
+(8 rows)
+
+        title         | enrolled 
+----------------------+----------
+ Java Fundamentals    |        3
+ SQL and PostgreSQL   |        3
+ Discrete Mathematics |        2
+(3 rows)
+
+=== DAY 09 COMPLETE ===

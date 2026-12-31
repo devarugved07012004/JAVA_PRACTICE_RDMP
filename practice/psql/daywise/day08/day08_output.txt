@@ -1,0 +1,31 @@
+=== DAY 08: ENROLLMENTS ===
+CREATE TABLE
+TRUNCATE TABLE
+INSERT 0 8
+FK and uniqueness checks (caught deliberately)
+psql:C:/Users/RugvedDeva/work/PLAN/practice/psql/daywise/day08/day08.sql:7: NOTICE:  EXPECTED foreign key violation
+psql:C:/Users/RugvedDeva/work/PLAN/practice/psql/daywise/day08/day08.sql:7: NOTICE:  EXPECTED duplicate enrollment violation
+DO
+ enrollments 
+-------------
+           8
+(1 row)
+
+                                     Table "campus.enrollments"
+   Column    |     Type     | Collation | Nullable |                    Default                     
+-------------+--------------+-----------+----------+------------------------------------------------
+ id          | bigint       |           | not null | nextval('campus.enrollments_id_seq'::regclass)
+ student_id  | bigint       |           | not null | 
+ course_id   | bigint       |           | not null | 
+ enrolled_on | date         |           | not null | CURRENT_DATE
+ grade       | numeric(5,2) |           |          | 
+Indexes:
+    "enrollments_pkey" PRIMARY KEY, btree (id)
+    "enrollments_student_id_course_id_key" UNIQUE CONSTRAINT, btree (student_id, course_id)
+Check constraints:
+    "enrollments_grade_check" CHECK (grade >= 0::numeric AND grade <= 100::numeric)
+Foreign-key constraints:
+    "enrollments_course_id_fkey" FOREIGN KEY (course_id) REFERENCES campus.courses(id)
+    "enrollments_student_id_fkey" FOREIGN KEY (student_id) REFERENCES campus.students(id)
+
+=== DAY 08 COMPLETE ===

@@ -1,0 +1,27 @@
+=== DAY 12: SUBQUERIES ===
+ student_id | course_id | grade 
+------------+-----------+-------
+          1 |         1 | 90.00
+          1 |         2 | 85.00
+          3 |         2 | 92.00
+          3 |         3 | 88.00
+(4 rows)
+
+ id | first_name 
+----+------------
+  1 | Rugved
+  2 | Rahul
+  3 | Priya
+  4 | Amit
+(4 rows)
+
+ id |      title      
+----+-----------------
+  4 | Web Development
+(1 row)
+
+ student_id | course_count 
+------------+--------------
+(0 rows)
+
+=== DAY 12 COMPLETE ===

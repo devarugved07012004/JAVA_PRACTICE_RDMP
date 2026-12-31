@@ -1,0 +1,53 @@
+=== DAY 10: OUTER JOIN ===
+ id | first_name | course_id 
+----+------------+-----------
+  1 | Rugved     |         1
+  1 | Rugved     |         2
+  2 | Rahul      |         1
+  2 | Rahul      |         2
+  3 | Priya      |         2
+  3 | Priya      |         3
+  4 | Amit       |         1
+  4 | Amit       |         3
+  5 | Asha       |          
+(9 rows)
+
+ id | first_name 
+----+------------
+  5 | Asha
+(1 row)
+
+ id |      title      
+----+-----------------
+  4 | Web Development
+(1 row)
+
+RIGHT JOIN preserving all students
+ id | first_name | course_id 
+----+------------+-----------
+  1 | Rugved     |         1
+  1 | Rugved     |         2
+  2 | Rahul      |         1
+  2 | Rahul      |         2
+  3 | Priya      |         2
+  3 | Priya      |         3
+  4 | Amit       |         1
+  4 | Amit       |         3
+  5 | Asha       |          
+(9 rows)
+
+FULL JOIN preserving both sides
+ student_id | enrollment_id 
+------------+---------------
+          1 |             1
+          1 |             2
+          2 |             3
+          2 |             4
+          3 |             5
+          3 |             6
+          4 |             7
+          4 |             8
+          5 |              
+(9 rows)
+
+=== DAY 10 COMPLETE ===

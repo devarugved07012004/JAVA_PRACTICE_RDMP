@@ -1,0 +1,42 @@
+=== DAY 13: SET OPERATIONS ===
+CREATE TABLE
+INSERT 0 2
+UNION distinct
+         email          
+------------------------
+ amit@example.com
+ asha@example.com
+ former@example.com
+ priya@example.com
+ rahul@example.com
+ rugved.new@example.com
+(6 rows)
+
+UNION ALL keeps duplicates
+         email          
+------------------------
+ amit@example.com
+ asha@example.com
+ former@example.com
+ priya@example.com
+ rahul@example.com
+ rahul@example.com
+ rugved.new@example.com
+(7 rows)
+
+INTERSECT common emails
+       email       
+-------------------
+ rahul@example.com
+(1 row)
+
+EXCEPT active-only emails
+         email          
+------------------------
+ amit@example.com
+ asha@example.com
+ priya@example.com
+ rugved.new@example.com
+(4 rows)
+
+=== DAY 13 COMPLETE ===
